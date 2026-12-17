@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview · Robot bass</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#dcd9d0;--acc:#b4530a;--card:#fff;--warn:#fff4d6;--warnl:#e0b84a}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a3a199;--line:#33322e;--acc:#f0a35a;--card:#1f1f1d;--warn:#33290c;--warnl:#7a611a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+nav{border-bottom:1px solid var(--line);background:var(--card)}nav div{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a.on{color:var(--acc)}
+h1{font-size:30px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:17px;margin:26px 0 6px}
+a{color:var(--acc)}p,li{max-width:72ch}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mut);font-size:14px}
+.big{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}footer{color:var(--mut);font-size:13px;margin-top:50px}
+</style></head><body><nav><div><a href="index.html" class=on>Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></div></nav><main><div class="warn"><b>Design study: nothing here has been built or tested.</b> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</div><h1>Robot bass</h1>
+<p>A design for a machine that plays four bass strings by itself: a motor-driven carriage frets each string, a spinning wheel of guitar picks plucks it, and a felt damper stops the note. It is built on aluminium extrusion with 3D-printed parts and off-the-shelf electronics.</p>
+<p><a class="big" href="viewer.html">Open the 3D model</a><br><span style="color:var(--mut);font-size:14px">About 11 MB. Drag to turn, click any part for its specification, and use Assembly to watch it go together step by step.</span></p>
+<div class="cards">
+<a class="card" href="assembly.html"><b>Assembly guide</b><span>Cut, drill and print lists, then 35 steps with a check after each.</span></a>
+<a class="card" href="parts.html"><b>Parts list</b><span>Every part and fastener with source and price. About $1,840 in total.</span></a>
+<a class="card" href="wiring.html"><b>Wiring</b><span>Pin tables, power and the cable schedule.</span></a>
+<a class="card" href="dynamics.html"><b>Stress and motion checks</b><span>Calculated loads, margins and move times.</span></a>
+<a class="card" href="files.html"><b>CAD files</b><span>STEP and STL for every made part, and the whole assembly.</span></a>
+</div>
+<h2>At a glance</h2>
+<div class="tw"><table><tbody>
+<tr><td>Scale length</td><td>34 in (863.6 mm), four strings, frets 1 to 17</td></tr>
+<tr><td>Frame</td><td>Two 80/20 1530 extrusions as the beam, generic 2020 extrusion for the picker gantry</td></tr>
+<tr><td>Motion</td><td>Eight NEMA 17 steppers, MGN12 linear rails, GT2 belts, four hobby servos, four solenoids</td></tr>
+<tr><td>Electronics</td><td>Raspberry Pi Zero 2 W, Raspberry Pi Pico 2, eight TMC2209 drivers, sealed 24 V supply</td></tr>
+<tr><td>Pickups</td><td>One active capsule per string, mixed to a single output jack</td></tr>
+<tr><td>Status</td><td>Design only. Not built.</td></tr>
+</tbody></table></div><footer>Robot bass design study. Documents are generated from the same model as the 3D view.</footer></main></body></html>

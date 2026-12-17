@@ -1,0 +1,1218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly guide · Robot bass</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#dcd9d0;--acc:#b4530a;--card:#fff;--warn:#fff4d6;--warnl:#e0b84a}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a3a199;--line:#33322e;--acc:#f0a35a;--card:#1f1f1d;--warn:#33290c;--warnl:#7a611a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+nav{border-bottom:1px solid var(--line);background:var(--card)}nav div{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a.on{color:var(--acc)}
+h1{font-size:30px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:17px;margin:26px 0 6px}
+a{color:var(--acc)}p,li{max-width:72ch}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mut);font-size:14px}
+.big{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}footer{color:var(--mut);font-size:13px;margin-top:50px}
+</style></head><body><nav><div><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html" class=on>Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></div></nav><main><div class="warn"><b>Design study: nothing here has been built or tested.</b> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</div><h1>Robot bass v4: assembly guide</h1>
+<p>35 steps in seven stages, in the order the viewer's assembly animation plays them. Taking it apart is the same list backwards.</p>
+<p>Nothing here has been built yet, so treat the adjustments as starting points.</p>
+<p>Three rules run through the whole guide:</p>
+<ol>
+<li><strong>All cutting, drilling and tapping happens first</strong>, away from the baseboard. Metal swarf on a circuit board will short it.</li>
+<li><strong>Every wired part gets its lead on the bench</strong>, soldered, sleeved and labelled, before the part is fitted. In place, a lead is only routed and landed at a screw terminal.</li>
+<li><strong>Every screw terminal is on the baseboard behind the instrument.</strong> Work on the wiring from the rear edge of the board, where nothing overhangs the terminals.</li>
+</ol>
+<h2>Preparation</h2>
+<h3>Cut list</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Pieces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80/20 1530, two 48 in lengths plus one 6 in piece</td>
+<td>2 x 1114 mm (beam), 1 x 152.4 mm (anchor)</td>
+</tr>
+<tr>
+<td>2020 T-slot extrusion, four 500 mm lengths (1843 mm used)</td>
+<td>2 x 365 mm side rails, 4 x 108.9 mm posts, 2 x 188.4 mm servo bars, 1 x 228.4 mm damper bar, 4 x 18 mm spacers</td>
+</tr>
+<tr>
+<td>6 mm ground steel shaft</td>
+<td>2 x 150 mm (nut and bridge rods), 2 x 252 mm (pivot rods)</td>
+</tr>
+<tr>
+<td>Aluminium flat bar 1/4 x 2 in</td>
+<td>3 x 152 mm tie plates</td>
+</tr>
+<tr>
+<td>Aluminium flat bar 1/2 x 6 in</td>
+<td>1 x 92 mm headstock plate, 1 x 60 mm riser</td>
+</tr>
+<tr>
+<td>Aluminium angle 2 x 2 x 1/8 in</td>
+<td>4 x 48 mm motor brackets</td>
+</tr>
+<tr>
+<td>18 mm birch plywood</td>
+<td>1 x 1220 x 485 mm baseboard</td>
+</tr>
+<tr>
+<td>GT2 belt, 6 mm</td>
+<td>4 x 1.6 m</td>
+</tr>
+<tr>
+<td>Slotted wiring duct, 40 x 40 mm</td>
+<td>1 x 960 mm, with its lid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cut plan for the four 500 mm lengths: lengths 1 and 2 give a side rail and a post each; length 3 gives the two servo bars and a post; length 4 gives the damper bar, a post and the four spacers. Length 3 has only about 14 mm to spare, so cut on the line.</p>
+<p>Cut the 2020 extrusion pieces square and to within 0.3 mm: the four posts must match each other, and so must the two servo bars.</p>
+<h3>Drill and tap list</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beam, bridge end</td>
+<td>Tap the four end holes 5/16-18, 32 mm (1.25 in) deep</td>
+</tr>
+<tr>
+<td>Anchor profile</td>
+<td>Four 8.5 mm holes through the lower slot line and four 4.5 mm holes through the upper slot line, at 19.0, 57.2, 95.2, 133.4 mm along the length</td>
+</tr>
+<tr>
+<td>Side rails, 2</td>
+<td>5.5 mm holes straight down at 23.5 and 259.4 mm from the nut end; 5.5 mm holes sideways at 82.5 and 325.5 mm. All on slot centre lines</td>
+</tr>
+<tr>
+<td>Posts, 4</td>
+<td>Tap M5 in the top end, 15 mm deep; one 5.5 mm cross hole 19 mm from the bottom</td>
+</tr>
+<tr>
+<td>Servo bars, 2</td>
+<td>Tap M5 in both ends, 15 mm deep</td>
+</tr>
+<tr>
+<td>Damper bar</td>
+<td>One 5.5 mm hole straight down, 10 mm from each end</td>
+</tr>
+<tr>
+<td>Spacers, 4</td>
+<td>Drill the centre hole out to 5.5 mm</td>
+</tr>
+<tr>
+<td>Tie plates, 3</td>
+<td>Eight 5.5 mm holes each</td>
+</tr>
+<tr>
+<td>Baseboard</td>
+<td>Four 5.5 mm holes for the standoff screws, counterbored 10 mm underneath for the heads</td>
+</tr>
+<tr>
+<td>Headstock plate and riser</td>
+<td>See the drilling sheet in <a href="parts.html">the parts list</a></td>
+</tr>
+<tr>
+<td>Motor brackets, 4</td>
+<td>See the STEP file in parts/</td>
+</tr>
+<tr>
+<td>Picks, 16</td>
+<td>One 3.2 mm hole, 24 mm from the tip</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deburr every hole and blow the swarf out of the slots before any part goes near the baseboard.</p>
+<h3>Print list</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Qty</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beam standoff</td>
+<td>4</td>
+<td>Print file foot</td>
+</tr>
+<tr>
+<td>Nut block with ramps</td>
+<td>4</td>
+<td>Print file nut_block</td>
+</tr>
+<tr>
+<td>Bridge bar</td>
+<td>1</td>
+<td>Print file bridge_bar</td>
+</tr>
+<tr>
+<td>Idler post</td>
+<td>4</td>
+<td>Print file idler_post</td>
+</tr>
+<tr>
+<td>Carriage</td>
+<td>4</td>
+<td>Print file carriage (two hands)</td>
+</tr>
+<tr>
+<td>Clamp lever</td>
+<td>4</td>
+<td>Print file clamp_lever</td>
+</tr>
+<tr>
+<td>Pickup post</td>
+<td>4</td>
+<td>Print file pickup_mount</td>
+</tr>
+<tr>
+<td>Pivot block</td>
+<td>4</td>
+<td>Print file pivot_block</td>
+</tr>
+<tr>
+<td>Damper mount</td>
+<td>4</td>
+<td>Print file damper_mount</td>
+</tr>
+<tr>
+<td>Servo bracket</td>
+<td>4</td>
+<td>Print file servo_mount</td>
+</tr>
+<tr>
+<td>Lift cam</td>
+<td>4</td>
+<td>Print file lift_cam</td>
+</tr>
+<tr>
+<td>Pick wheel body</td>
+<td>4</td>
+<td>Print file pick_wheel</td>
+</tr>
+<tr>
+<td>Pick arm</td>
+<td>4</td>
+<td>Print file pick_arm (two hands)</td>
+</tr>
+<tr>
+<td>Arm spacer</td>
+<td>6</td>
+<td>Print file arm_spacer (three lengths)</td>
+</tr>
+<tr>
+<td>Driver tray</td>
+<td>2</td>
+<td>Print file driver_tray (one for 2 drivers, one for 6)</td>
+</tr>
+<tr>
+<td>Controller tray</td>
+<td>1</td>
+<td>Print file controller_tray</td>
+</tr>
+<tr>
+<td>Supply strap</td>
+<td>2</td>
+<td>Print file psu_clamp</td>
+</tr>
+<tr>
+<td>Jack bracket</td>
+<td>1</td>
+<td>Print file jack_bracket</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Check the T-nut screws before buying them</h3>
+<p>The inside shape of the beam's slot could not be confirmed from a drawing, so the screw lengths below are set for a T-nut whose threads sit 4 to 8 mm below the slot face. Before buying screws, drop one T-nut into a slot and measure with a depth gauge: from the face to the far side of the nut, and from the face to the bottom of the slot. Each screw must reach to within 1 mm of the far side of the nut and stop at least 0.5 mm short of the slot bottom. If a reach below does not fit what you measure, change that screw's length.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Joint</th>
+<th>Screw</th>
+<th>Goes through</th>
+<th>Reach below the slot face</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tie plates</td>
+<td>M5 x 14</td>
+<td>6.35 mm plate</td>
+<td>7.7 mm</td>
+</tr>
+<tr>
+<td>Standoffs</td>
+<td>M5 x 35</td>
+<td>18 mm board, 10 mm standoff</td>
+<td>7.0 mm</td>
+</tr>
+<tr>
+<td>Rails</td>
+<td>M3 x 10</td>
+<td>3.5 mm of rail under the head</td>
+<td>6.5 mm</td>
+</tr>
+<tr>
+<td>Gantry posts</td>
+<td>M5 x 45</td>
+<td>20 mm post, 18 mm spacer</td>
+<td>7.0 mm</td>
+</tr>
+<tr>
+<td>Nut blocks, bridge bar, pickup posts</td>
+<td>M5 x 16</td>
+<td>8 mm of print under the head</td>
+<td>8.0 mm</td>
+</tr>
+<tr>
+<td>Headstock</td>
+<td>M5 x 30</td>
+<td>22.4 mm (plate counterbored 3 mm, and riser)</td>
+<td>7.6 mm</td>
+</tr>
+<tr>
+<td>Motor brackets</td>
+<td>M5 x 10 countersunk</td>
+<td>3.18 mm angle</td>
+<td>6.8 mm</td>
+</tr>
+<tr>
+<td>Idler posts</td>
+<td>M5 x 12</td>
+<td>5 mm of print</td>
+<td>7.0 mm</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Where things go on the baseboard</h3>
+<p>Stand in front of the instrument with the head (tuner) end on your left. X is measured from the left edge of the board, Y from the front edge. The <strong>nut line</strong> used throughout this guide is the centre of the nut rod: 160 mm from the head end of the beam.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>X</th>
+<th>Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standoff holes, four, 5.5 mm</td>
+<td>120 and 1163.6</td>
+<td>52.8 and 167.2</td>
+</tr>
+<tr>
+<td>Beam (it lands here once bolted to the standoffs)</td>
+<td>head end at 90, nut line at 250</td>
+<td>front edge 33.8, rear edge 186.2</td>
+</tr>
+<tr>
+<td>Wiring duct, 960 x 40</td>
+<td>180 to 1140</td>
+<td>231 to 271</td>
+</tr>
+<tr>
+<td>Driver tray for two, 77 x 48, front left corner</td>
+<td>250</td>
+<td>288</td>
+</tr>
+<tr>
+<td>Controller tray, 175 x 125, front left corner</td>
+<td>360</td>
+<td>288</td>
+</tr>
+<tr>
+<td>Fuse holder; red bus bar; black bus bar, left ends</td>
+<td>546; 572; 572</td>
+<td>296; 294; 318</td>
+</tr>
+<tr>
+<td>Driver tray for six, 221 x 48, front left corner</td>
+<td>750</td>
+<td>288</td>
+</tr>
+<tr>
+<td>Power supply, front left corner</td>
+<td>720</td>
+<td>360</td>
+</tr>
+<tr>
+<td>Jack bracket, centre of its front face</td>
+<td>1100</td>
+<td>279</td>
+</tr>
+</tbody>
+</table></div>
+<p>The power supply's strap positions and the mounting holes of the Pico breakout and the solenoid driver are not confirmed: print the controller tray and the straps only once those parts are in hand and measured. The driver trays are now drawn from Adafruit's board file.</p>
+<h3>Software</h3>
+<p><strong>None of the software exists yet.</strong> The build cannot be tested past the voltage checks without it. Before starting Stage 2, these are needed:</p>
+<ol>
+<li>A microSD card with Raspberry Pi OS Lite for the Pi Zero 2 W, with I2C switched on and Wi-Fi or USB access set up.</li>
+<li>A test program for the Pico that can step any one motor, move a servo, and report the four homing switches. The bench test and the checks in the cable steps use it.</li>
+<li>The playing software: the Pico firmware that makes timed step pulses for eight motors, and the Pi program that reads a song file and sends moves, picks and damper commands.</li>
+</ol>
+<p>Items 2 and 3 are a project of their own and are not covered by this guide.</p>
+<h3>Tools</h3>
+<ul>
+<li>Hex keys: 1.5, 2, 2.5, 3 and 4 mm (the 4 mm one long), and 3/16 in</li>
+<li>Spanners: 8, 10 and 13 mm. Small flat and cross-head screwdrivers. Small pliers, side cutters</li>
+<li>Saw for aluminium (hacksaw with a mitre box, or a mitre saw with a non-ferrous blade), file or deburring tool, vice</li>
+<li>Drill with 2.05, 3.2, 4.5, 5.5, 8.5, 10 and 14.5 mm bits (or a step drill for the 14.5) and a countersink; M2.5, M5 and 5/16-18 taps with a tap wrench and cutting oil</li>
+<li>Square, steel rule, straight edge, 1 mm feeler gauge or shim</li>
+<li>Soldering iron and solder, heat-shrink, wire strippers, ferrule crimper, crimp tool for the supply plug, labels, tape</li>
+<li>Multimeter, tuner, a laptop to reach the Pi</li>
+</ul>
+<h2>Stage: Frame</h2>
+<h3>Step 1: Join the beam</h3>
+<ol>
+<li>Lay the two profiles side by side upside down on a flat table, so the table lines up their top faces.</li>
+<li>At each of the three tie plate positions (60, 432 and 834 mm from the nut line) drop two T-nuts into each of the four slots now facing up, eight per plate, and bolt the plate across with eight M5 x 14.</li>
+<li>Press both profiles down onto the table while tightening.</li>
+</ol>
+<ul>
+<li>Parts: 2 x Beam, 3 x Tie plate</li>
+<li>Fasteners: 24 x M5 drop-in T-nut, 8 mm slot (40 series), 24 x M5 x 14 BHCS</li>
+<li>Tools: 3 mm hex key, straight edge</li>
+<li><strong>Check before moving on:</strong> Turned right way up, a straight edge across the two top faces shows no step at the joint.</li>
+</ul>
+<h3>Step 2: Baseboard and standoffs</h3>
+<ol>
+<li>The four holes in the baseboard were drilled and counterbored in Preparation; stick the bumpers on underneath.</li>
+<li>Lay the beam upside down, set the four standoffs on its bottom slots over drop-in T-nuts, lay the baseboard on top and drive an M5 x 35 through each hole.</li>
+<li>Turn the whole thing over.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Beam standoff, 1 x Baseboard</li>
+<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 35 BHCS</li>
+<li>Tools: 3 mm hex key</li>
+<li><strong>Check before moving on:</strong> The beam does not rock on its standoffs and sits parallel to the long edge of the board.</li>
+</ul>
+<h3>Step 3: Rails</h3>
+<ol>
+<li>Drop 13 M3 T-nuts into each top slot.</li>
+<li>Set the rail on them with its first hole 22 mm from the nut line and put a screw in every second hole and in the last one.</li>
+<li>Start every screw loosely, then tighten from the middle outward.</li>
+<li>A rail that is not straight makes the carriage bind.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Linear rail, 4 x Rail screws and T-nuts</li>
+<li>Fasteners: 52 x M3 drop-in T-nut, 8 mm slot (40 series), 52 x M3 x 10 SHCS</li>
+<li>Tools: 2.5 mm hex key</li>
+<li><strong>Check before moving on:</strong> A straight edge along each rail shows no gap, and all four rails start the same distance from the end of the beam.</li>
+</ul>
+<h3>Step 4: Rail blocks</h3>
+<ol>
+<li>Slide a block onto each rail from the bridge end without letting the balls fall out: keep the plastic keeper in until the block is on the rail.</li>
+<li>Each block should slide the full length at a light push of one finger.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Rail block</li>
+<li>Tools: None</li>
+<li><strong>Check before moving on:</strong> Each block slides the full rail at a light push, with no tight spot.</li>
+</ul>
+<h3>Step 5: Gantry posts</h3>
+<ol>
+<li>Do this now, before the wiring duct goes on the baseboard: the rear posts' screws sit behind the duct afterwards.</li>
+<li>Drop two T-nuts into each side slot of the beam, 564 and 800 mm from the nut line.</li>
+<li>Hold a spacer between each post and the beam and fix with an M5 x 45 through post and spacer into the T-nut.</li>
+<li>Under the head of the rear post screw nearer the nut, trap a 5 mm ring terminal crimped to 0.5 m of black 20 AWG wire: this is the frame ground, landed in the wiring step.</li>
+<li>Stand each post upright with a square before tightening.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Gantry spacer, 4 x Gantry post</li>
+<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 45 BHCS</li>
+<li>Tools: 3 mm hex key, square, steel rule</li>
+<li><strong>Check before moving on:</strong> All four posts are square to the beam and their tops are level with each other within 0.5 mm.</li>
+</ul>
+<h2>Stage: Electronics on the baseboard</h2>
+<h3>Step 6: Duct, trays and brackets</h3>
+<ol>
+<li>Mark the positions from the table in Preparation with a pencil and rule.</li>
+<li>Screw the wiring duct to the baseboard behind the instrument.</li>
+<li>Screw down the two driver trays, the controller tray and the jack bracket with 3.5 x 13 wood screws.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Wiring duct, 2 x Driver tray, 1 x Controller tray, 1 x Jack bracket</li>
+<li>Fasteners: 19 x M3.5 x 13 flat</li>
+<li>Tools: Screwdriver, bradawl</li>
+<li><strong>Check before moving on:</strong> The duct is 45 mm behind the rear edge of the beam along its whole length, and clear of the two rear posts.</li>
+</ul>
+<h3>Step 7: Boards</h3>
+<ol>
+<li>Solder the ten-pin header strip to each of the eight drivers, pins up, and stick a heatsink on each driver chip.</li>
+<li>Turn each driver trimmer to about 70 percent of its travel now, while it is easy to reach.</li>
+<li>Screw the drivers, the Pi, the Pico breakout, the solenoid driver and the two regulators to their posts.</li>
+<li>Put the two carriage drivers for A and G on the tray at the head end and the other six on the long tray.</li>
+<li>All cutting, drilling and tapping was done in Preparation; never drill or file near the baseboard from here on, because metal swarf on the boards will short them.</li>
+</ol>
+<ul>
+<li>Parts: 8 x Stepper driver, 1 x Raspberry Pi Zero 2 W, 1 x Raspberry Pi Pico 2 on a screw-terminal breakout, 1 x Solenoid driver, 1 x 5 V regulator, 1 x 12 V regulator</li>
+<li>Fasteners: 36 x M2 x 8 SHCS, 6 x M2.5 x 6 SHCS, 4 x M3 x 8 SHCS</li>
+<li>Tools: Soldering iron, 1.5, 2 and 2.5 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Every board is tight on its posts and no board touches another.</li>
+</ul>
+<h3>Step 8: Power parts</h3>
+<ol>
+<li>Set the power supply on the board and fix it with the two printed straps.</li>
+<li>Screw down the two bus bars and the fuse holder, press two lever connectors between their ribs on the tray and tape three more beside the jack.</li>
+<li>On the bench, solder a 60 mm wire to the tip tag of the jack and another to its sleeve tag, then fit the jack to its bracket; the tip wire goes into the signal connector and the sleeve wire into the ground connector.</li>
+<li>Crimp the mating housing onto the red and black 16 AWG wires, with every +V pin of the plug joined to red and every -V pin to black, and plug it onto the supply's lead.</li>
+<li>Leave the mains lead unplugged.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Power supply, 2 x Supply strap, 1 x Supply connector, 2 x Bus bar, 1 x 24 V fuse, 5 x Lever connector, 1 x Output jack</li>
+<li>Fasteners: 10 x M3.5 x 13 flat</li>
+<li>Tools: Screwdriver, crimp tool, soldering iron, 13 mm spanner for the jack</li>
+<li><strong>Check before moving on:</strong> The supply cannot slide under its straps and its plug reaches the mating housing without strain.</li>
+</ul>
+<h3>Step 9: Board-to-board wiring</h3>
+<ol>
+<li>First make the two logic harnesses on the bench, one per driver tray.</li>
+<li>STEP and DIR: one core of the multicore per pin, each ending in a socket-ended jumper lead soldered on and sleeved.</li>
+<li>VDD, GND and EN: one core each runs the length of the tray, and at every driver a short socket-ended jumper lead is soldered to it as a branch and sleeved.</li>
+<li>Push the sockets onto the header pins of the drivers.</li>
+<li>Then work from the rear edge of the baseboard, where every terminal faces you.</li>
+<li>Red from the supply connector through the 10 A fuse to the red bus bar, black to the black one.</li>
+<li>A red and black pair from the bars through the duct to each driver and to both regulators. 5 V to the lever connectors and 12 V to the solenoid driver, but leave the Pi's 5 V wire and the solenoid driver's 12 V wire off their terminals until the bench test.</li>
+<li>Then the two multicores from each driver tray to the Pico: step and direction to GP0 to GP15, and enable, 3.3 V and ground to GP27, 3V3 and GND. One black wire from the black bus bar to a GND terminal of the Pico, and the frame ground wire from the rear post to the black bus bar.</li>
+<li>Then the I2C lead and the USB cable.</li>
+<li>Put a ferrule on every stranded wire that goes into a screw terminal, except at the drivers: their small terminals take the bare twisted strands of 20 AWG wire.</li>
+<li>Label both ends of every cable.</li>
+<li>Leave the mains lead unplugged.</li>
+</ol>
+<ul>
+<li>Parts: 14 x Power wiring, 7 x Logic cables</li>
+<li>Tools: Soldering iron, heat-shrink, wire strippers, ferrule crimper, screwdriver</li>
+<li><strong>Check before moving on:</strong> Tug every wire at its terminal. Every cable has a label at both ends. The two wires named above are still off.</li>
+</ul>
+<p>Connections made in this step:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Cut length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frame ground</td>
+<td>Ring terminal under the rear gantry post screw nearer the nut</td>
+<td>Black bus bar</td>
+<td>20 AWG black</td>
+<td>0.50 m</td>
+</tr>
+<tr>
+<td>Pico ground</td>
+<td>Black bus bar</td>
+<td>Pico GND terminal</td>
+<td>22 AWG black</td>
+<td>0.30 m</td>
+</tr>
+<tr>
+<td>supply lead</td>
+<td>Power supply (its own fixed lead and plug)</td>
+<td>Mating six-way housing</td>
+<td>part of the supply</td>
+<td>0.10 m</td>
+</tr>
+<tr>
+<td>24 V feed</td>
+<td>Mating six-way housing: +V and -V</td>
+<td>Fuse, then the red bus bar; black bus bar</td>
+<td>16 AWG, red and black</td>
+<td>0.55 m</td>
+</tr>
+<tr>
+<td>24 V to driver CA</td>
+<td>Red and black bus bars</td>
+<td>Driver CA: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.55 m</td>
+</tr>
+<tr>
+<td>24 V to driver CG</td>
+<td>Red and black bus bars</td>
+<td>Driver CG: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.57 m</td>
+</tr>
+<tr>
+<td>24 V to driver CE</td>
+<td>Red and black bus bars</td>
+<td>Driver CE: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.43 m</td>
+</tr>
+<tr>
+<td>24 V to driver CD</td>
+<td>Red and black bus bars</td>
+<td>Driver CD: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.44 m</td>
+</tr>
+<tr>
+<td>24 V to driver PE</td>
+<td>Red and black bus bars</td>
+<td>Driver PE: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.46 m</td>
+</tr>
+<tr>
+<td>24 V to driver PA</td>
+<td>Red and black bus bars</td>
+<td>Driver PA: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.47 m</td>
+</tr>
+<tr>
+<td>24 V to driver PD</td>
+<td>Red and black bus bars</td>
+<td>Driver PD: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.49 m</td>
+</tr>
+<tr>
+<td>24 V to driver PG</td>
+<td>Red and black bus bars</td>
+<td>Driver PG: + and -</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.51 m</td>
+</tr>
+<tr>
+<td>24 V to 5 V regulator</td>
+<td>Red and black bus bars</td>
+<td>5 V regulator VIN, GND</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.34 m</td>
+</tr>
+<tr>
+<td>24 V to 12 V regulator</td>
+<td>Red and black bus bars</td>
+<td>12 V regulator VIN, GND</td>
+<td>2-core 20 AWG sheathed</td>
+<td>0.34 m</td>
+</tr>
+<tr>
+<td>5 V and 12 V</td>
+<td>5 V regulator; 12 V regulator</td>
+<td>Pi Zero pins 2 and 6, the two lever connectors; solenoid driver V+ and GND</td>
+<td>22 AWG hook-up wire</td>
+<td>0.90 m</td>
+</tr>
+<tr>
+<td>pickup supply</td>
+<td>5 V regulator VOUT, GND</td>
+<td>Pickup supply and ground lever connectors; jack sleeve</td>
+<td>2-core 24 AWG sheathed</td>
+<td>0.94 m</td>
+</tr>
+<tr>
+<td>I2C</td>
+<td>Pi Zero pins 1 (3.3 V), 3 (SDA), 5 (SCL), 9 (GND)</td>
+<td>Solenoid driver STEMMA QT socket</td>
+<td>STEMMA QT to socket-header lead</td>
+<td>0.15 m</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>Pi Zero USB data port</td>
+<td>Pico 2 USB</td>
+<td>micro-USB to micro-USB OTG cable, 15 cm</td>
+<td>0.15 m</td>
+</tr>
+<tr>
+<td>step and direction, 2-driver tray</td>
+<td>2 drivers: STEP, DIR</td>
+<td>Pico GP0 to GP15 terminals</td>
+<td>multicore signal cable</td>
+<td>0.49 m</td>
+</tr>
+<tr>
+<td>enable and logic supply, 2-driver tray</td>
+<td>2 drivers: VDD, GND, EN</td>
+<td>Pico 3V3, GND and GP27 terminals (two wires share each terminal)</td>
+<td>multicore signal cable</td>
+<td>0.45 m</td>
+</tr>
+<tr>
+<td>step and direction, 6-driver tray</td>
+<td>6 drivers: STEP, DIR</td>
+<td>Pico GP0 to GP15 terminals</td>
+<td>multicore signal cable</td>
+<td>0.94 m</td>
+</tr>
+<tr>
+<td>enable and logic supply, 6-driver tray</td>
+<td>6 drivers: VDD, GND, EN</td>
+<td>Pico 3V3, GND and GP27 terminals (two wires share each terminal)</td>
+<td>multicore signal cable</td>
+<td>0.79 m</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Step 10: Bench test</h3>
+<ol>
+<li>Test the electronics now, while every board is in the open.</li>
+<li>With the mains lead still unplugged, check with a meter that the red and black bus bars are not shorted.</li>
+<li>Plug the mains lead in (the supply has no switch of its own; a switched wall socket or power strip is the switch): read 24 V across the bus bars, 5 V at the 5 V regulator's output and 12 V at the 12 V regulator's output.</li>
+<li>Unplug.</li>
+<li>Only now connect the Pi's 5 V wire and the solenoid driver's 12 V wire.</li>
+<li>Plug in: the Pi should start and see the Pico over USB and the solenoid driver over I2C. The driver trimmers were set to about 70 percent in the Boards step; Adafruit gives full travel as 2 A and no formula, so that is a starting point for 1.4 A. Test one driver at a time: unplug the mains, connect a motor to the driver, plug in, and have the test program on the Pico turn it a few revolutions both ways.</li>
+<li>After a minute the heatsink should be warm, not too hot to touch.</li>
+<li>Never connect or disconnect a motor with the power on: it can destroy the driver.</li>
+<li>Unplug before going on.</li>
+</ol>
+<ul>
+<li>Tools: Multimeter, small screwdriver for the trimmers, laptop on the Pi, one stepper motor</li>
+<li><strong>Check before moving on:</strong> 24 V, 5 V and 12 V read within 5 percent, and all eight drivers turned a motor. This needs the test program described under Software in Preparation.</li>
+</ul>
+<h2>Stage: String ends</h2>
+<h3>Step 11: Nut blocks and homing switches</h3>
+<ol>
+<li>On the bench, solder a two-core lead to the common and normally-open tags of each microswitch, sleeve the joints with heat-shrink and label the lead; the lengths are in the table at the cable step.</li>
+<li>Screw each switch to the tab of its nut block with two M2 x 10 screws, lever toward the bridge.</li>
+<li>Neither job can be done later: neighbouring blocks leave only 9 mm for a tool.</li>
+<li>Then bolt each nut block to its top slot with one M5 x 16, square to the rail, with the lead trailing toward the head end.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Nut block with ramps, 4 x Homing switch</li>
+<li>Fasteners: 8 x M2 x 10 SHCS, 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li>Tools: Soldering iron, heat-shrink, 1.5 and 4 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Each switch clicks when its lever is pressed and reads closed on a meter at the far end of its lead.</li>
+</ul>
+<h3>Step 12: Bridge bar and rods</h3>
+<ol>
+<li>Bolt the bridge bar to the four top slots, 863.6 mm from the nut blocks measured rod centre to rod centre.</li>
+<li>Lay the 6 mm rods in the nut blocks and the bridge bar.</li>
+<li>They are loose until the strings hold them down.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Bridge bar, 1 x Bridge rod, 1 x Nut rod</li>
+<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li>Tools: 4 mm hex key, steel rule or tape</li>
+<li><strong>Check before moving on:</strong> Rod centre to rod centre is 863.6 mm at both edges of the beam.</li>
+</ul>
+<h3>Step 13: Headstock</h3>
+<ol>
+<li>On the bench, fit the four tuners to the headstock plate: post up through the hole from underneath, bushing screwed down from the top, one M2.5 screw into the housing.</li>
+<li>Then stack riser and plate on the head end and fix with eight M5 x 30 into T-nuts.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Headstock riser, 1 x Headstock plate, 4 x Tuning machine</li>
+<li>Fasteners: 4 x M2.5 x 6 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 30 BHCS</li>
+<li>Tools: 10 mm spanner for the bushings, 2 and 3 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Every tuner turns freely and its post is upright.</li>
+</ul>
+<h3>Step 14: Anchor bar</h3>
+<ol>
+<li>Stand the drilled anchor profile on edge against the end of the beam, lower edge level with the underside of the beam, and fix it with four 5/16-18 x 2-1/4 in screws and washers into the tapped end holes.</li>
+<li>Tighten firmly: this part takes all the string tension.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Anchor bar</li>
+<li>Fasteners: 4 x 5/16 in flat washer, 4 x 5/16-18 x 2-1/4 in BHCS</li>
+<li>Tools: 3/16 in hex key</li>
+<li><strong>Check before moving on:</strong> The profile sits flat against the beam end with no gap and its string holes line up with the four top slots.</li>
+</ul>
+<h2>Stage: Carriage drives</h2>
+<h3>Step 15: Motors</h3>
+<ol>
+<li>Screw each carriage motor to its bracket with four M3 x 8, cable exit facing down.</li>
+<li>Push the pulley onto the shaft until the middle of its teeth is 11.65 mm from the motor's mounting face, and tighten its set screws (they come with the pulley), one on the flat.</li>
+<li>Bolt each bracket to the neighbouring lane's slot with two countersunk M5.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Motor bracket, 4 x Carriage motor, 4 x Drive pulley</li>
+<li>Fasteners: 4 x M3 x 4 set, 16 x M3 x 8 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 10 flat</li>
+<li>Tools: 1.5, 2.5 and 3 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Each pulley's teeth line up with the belt path when sighted along the rail, and both set screws are tight.</li>
+</ul>
+<h3>Step 16: Idlers</h3>
+<ol>
+<li>Put each idler on its post with an M5 x 30 and a nyloc nut, just loose enough to spin.</li>
+<li>Bolt the posts to the slots at the far end of each belt, finger tight for now.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Idler post, 4 x Idler pulley</li>
+<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 nyloc nut, 4 x M5 x 12 BHCS, 4 x M5 x 30 BHCS</li>
+<li>Tools: 3 mm hex key, 8 mm spanner</li>
+<li><strong>Check before moving on:</strong> Each idler spins freely with no wobble.</li>
+</ul>
+<h3>Step 17: Carriage bodies</h3>
+<ol>
+<li>Press the 8 mm fret pin into each carriage.</li>
+<li>Screw each carriage to its block with four M3 x 6 countersunk screws.</li>
+<li>The block's threads are only 3.5 mm deep, so do not use longer screws.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Carriage, 4 x Fret pin</li>
+<li>Fasteners: 16 x M3 x 6 flat</li>
+<li>Tools: 2 mm hex key, vice or clamp for the pin</li>
+<li><strong>Check before moving on:</strong> Each carriage still slides the full rail at a light push.</li>
+</ul>
+<h3>Step 18: Clamp levers</h3>
+<ol>
+<li>On the bench, build each lever: roller and two nylon spacers on the 3 x 24 axle, the 2 x 24 spring pin across the posts.</li>
+<li>Lower it onto the carriage and push the 3 x 36 hinge pin through from the side.</li>
+<li>Hook two springs from the M2 screws in the carriage deck up to the spring pin.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Clamp lever, 4 x Clamp roller, 4 x Roller axle, 4 x Spring pin, 4 x Lever pivot, 8 x Clamp spring</li>
+<li>Fasteners: 8 x M2 x 8 SHCS</li>
+<li>Tools: 1.5 mm hex key, small pliers</li>
+<li><strong>Check before moving on:</strong> Each lever lifts about 3 mm against its springs and snaps back.</li>
+</ul>
+<h3>Step 19: Belts</h3>
+<ol>
+<li>Cut 1.6 m of belt per string.</li>
+<li>Press one end sideways into the carriage's toothed slot, thread it round the drive pulley, back under the carriage and round the idler, pull it snug and press the other end in.</li>
+<li>Slide the idler post away until the belt twangs at a low note when plucked mid-span, then tighten the post.</li>
+<li>Push each carriage by hand to both ends to check nothing rubs.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Belt</li>
+<li>Tools: Side cutters, 3 mm hex key</li>
+<li><strong>Check before moving on:</strong> Each carriage moves end to end by hand with no tight spot and the belt does not rub a flange.</li>
+</ul>
+<h3>Step 20: Carriage motor and switch cables</h3>
+<ol>
+<li>Run these now, while the beam is still open.</li>
+<li>Head end: the motor leads of the A and G carriages and the four switch leads fitted earlier go over the edge of the beam, down, over the duct wall and along the duct to their terminals.</li>
+<li>Far end: lay the motor leads of the E and D carriages along the rear edge of the beam and take them over the edge about 690 mm from the nut, where they will pass under the rear side rail, then down into the duct.</li>
+<li>Find each coil pair with a meter (about 1.4 ohm) before connecting, because wire colours vary.</li>
+<li>Land every wire at its screw terminal from the rear of the baseboard, with the mains unplugged: ferrules at the Pico terminals, bare twisted strands at the driver terminals.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Carriage motor lead, 4 x Homing switch cable</li>
+<li>Tools: Wire strippers, ferrule crimper, small screwdriver, multimeter, labels</li>
+<li><strong>Check before moving on:</strong> With power on, each carriage motor jogs both ways and each switch shows on the Pico when pressed. No cable can reach a belt.</li>
+</ul>
+<p>Connections made in this step:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Cut length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>carriage motor E</td>
+<td>Carriage motor E</td>
+<td>Driver CE: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.63 m</td>
+</tr>
+<tr>
+<td>home switch E</td>
+<td>Homing switch E</td>
+<td>Pico GP20 and GND</td>
+<td>2-core 24 AWG sheathed</td>
+<td>0.66 m</td>
+</tr>
+<tr>
+<td>carriage motor A</td>
+<td>Carriage motor A</td>
+<td>Driver CA: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.58 m</td>
+</tr>
+<tr>
+<td>home switch A</td>
+<td>Homing switch A</td>
+<td>Pico GP21 and GND</td>
+<td>2-core 24 AWG sheathed</td>
+<td>0.66 m</td>
+</tr>
+<tr>
+<td>carriage motor D</td>
+<td>Carriage motor D</td>
+<td>Driver CD: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.52 m</td>
+</tr>
+<tr>
+<td>home switch D</td>
+<td>Homing switch D</td>
+<td>Pico GP22 and GND</td>
+<td>2-core 24 AWG sheathed</td>
+<td>0.60 m</td>
+</tr>
+<tr>
+<td>carriage motor G</td>
+<td>Carriage motor G</td>
+<td>Driver CG: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.53 m</td>
+</tr>
+<tr>
+<td>home switch G</td>
+<td>Homing switch G</td>
+<td>Pico GP26 and GND</td>
+<td>2-core 24 AWG sheathed</td>
+<td>0.61 m</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Stage: Pickups and gantry</h2>
+<h3>Step 21: Pickups</h3>
+<ol>
+<li>On the bench, solder a three-core shielded lead to each capsule's supply, ground and output pins (pin order from Cycfi's sheet), sleeve the joints and label the lead.</li>
+<li>At the free end of each lead, solder a 10 kilohm resistor in line with the signal core and sleeve it.</li>
+<li>It cannot be soldered in place under the strings.</li>
+<li>Bolt each pickup post to its slot 50 mm from the bridge with one M5 x 16 down its centre, wire slot toward the nut.</li>
+<li>Press a capsule into the pocket on top with its lead in the slot.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pickup post, 4 x Pickup</li>
+<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li>Tools: Soldering iron, heat-shrink, 4 mm hex key, long</li>
+<li><strong>Check before moving on:</strong> Each capsule's top is 3 to 4 mm below where its string will run (60 mm above the beam).</li>
+</ul>
+<h3>Step 22: Pickup leads</h3>
+<ol>
+<li>Lay each lead down its post and along the top of the beam toward the rear edge, clear of the string lines, and tape it down.</li>
+<li>Take the four leads over the edge together about 835 mm from the nut, down into the duct and along to the jack.</li>
+<li>Do not connect them yet.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pickup lead</li>
+<li>Tools: Tape</li>
+<li><strong>Check before moving on:</strong> No lead crosses a string line or a carriage's path.</li>
+</ul>
+<p>Connections made in this step:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Cut length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pickup E</td>
+<td>Pickup E</td>
+<td>Red to the supply connector, shield to the ground connector, signal (with its 10 kilohm resistor) to the signal connector, all by the jack</td>
+<td>3-core shielded</td>
+<td>0.53 m</td>
+</tr>
+<tr>
+<td>pickup A</td>
+<td>Pickup A</td>
+<td>Red to the supply connector, shield to the ground connector, signal (with its 10 kilohm resistor) to the signal connector, all by the jack</td>
+<td>3-core shielded</td>
+<td>0.49 m</td>
+</tr>
+<tr>
+<td>pickup D</td>
+<td>Pickup D</td>
+<td>Red to the supply connector, shield to the ground connector, signal (with its 10 kilohm resistor) to the signal connector, all by the jack</td>
+<td>3-core shielded</td>
+<td>0.41 m</td>
+</tr>
+<tr>
+<td>pickup G</td>
+<td>Pickup G</td>
+<td>Red to the supply connector, shield to the ground connector, signal (with its 10 kilohm resistor) to the signal connector, all by the jack</td>
+<td>3-core shielded</td>
+<td>0.38 m</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Step 23: Rear side rail</h3>
+<ol>
+<li>First slide two M4 T-nuts into the top slot of the rail and park them between the two bolt holes: once the rail is bolted down, the bolts close that stretch of slot from both ends, and the first pivot block needs those nuts.</li>
+<li>Lower the rear rail onto its two posts and fix it with an M5 x 35 down into the post nearer the bridge; the other post is bolted together with the damper bar in the next step.</li>
+<li>The far-end motor leads and the pickup leads now hang over the beam edge under the rail; gather each bundle with a cable tie.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Gantry side rail, rear, 3 x Cable ties and wiring sundries</li>
+<li>Fasteners: 1 x M5 x 35 BHCS</li>
+<li>Tools: 3 mm hex key</li>
+<li><strong>Check before moving on:</strong> The rail is level and parallel to the beam.</li>
+</ul>
+<h3>Step 24: Damper bar</h3>
+<ol>
+<li>On the bench: screw each solenoid to a printed mount with two M3 x 6, stick a felt dot on each plunger cap, and join a two-core lead to each solenoid's two wires with soldered, sleeved joints; label each lead.</li>
+<li>Slide four M4 T-nuts into one slot of the damper bar and fix each mount to its T-nut with an M4 x 10, 38.1 mm apart, in the middle of its slot for now.</li>
+<li>Lay the bar across, solenoids toward the bridge, with its rear end on the rear rail over the post, and fix it with an M5 x 50 down through bar and rail into the post.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Damper solenoid, 4 x Damper mount, 4 x Damper plunger, 4 x Damper pad, 1 x Damper bar</li>
+<li>Fasteners: 8 x M3 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 1 x M5 x 50 BHCS</li>
+<li>Tools: Soldering iron, heat-shrink, 2.5 and 3 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Each plunger moves freely by finger and springs back.</li>
+</ul>
+<h3>Step 25: Servo bars</h3>
+<ol>
+<li>On the bench: slide two M4 T-nuts into the top slot of each servo bar and screw a servo bracket to each with an M4 x 10.</li>
+<li>Fit each servo with its own two screws and press a cam onto the spline, low side up.</li>
+<li>Leave the cam screw out until the servo has been centred under power.</li>
+<li>Plug an extension lead onto each servo, tape the joint and label the lead.</li>
+<li>Lower each bar between the posts and fix it to the rear rail with one M5 x 35 through the rail into its tapped end, brackets on top.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Servo bracket, 4 x Lift servo, 4 x Lift cam, 2 x Servo bar</li>
+<li>Fasteners: 8 x M2 x 8 SHCS, 4 x M2.5 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 2 x M5 x 35 BHCS</li>
+<li>Tools: 1.5, 2, 2.5 and 3 mm hex keys, small cross-head screwdriver</li>
+<li><strong>Check before moving on:</strong> Each cam turns clear of its neighbours.</li>
+</ul>
+<h3>Step 26: Front side rail</h3>
+<ol>
+<li>As with the rear rail, first slide two M4 T-nuts into the top slot and park them between the two bolt holes.</li>
+<li>Slide the front rail in from the front, along the tops of its two posts and under the free end of the damper bar, up against the ends of the two servo bars.</li>
+<li>Fix it with an M5 x 35 down into the post nearer the bridge, an M5 x 50 down through the damper bar and rail into the other post, and one M5 x 35 through the rail into each servo bar.</li>
+<li>Check the frame is square before the final tightening.</li>
+</ol>
+<ul>
+<li>Parts: 1 x Gantry side rail, front</li>
+<li>Fasteners: 3 x M5 x 35 BHCS, 1 x M5 x 50 BHCS</li>
+<li>Tools: 3 mm hex key, square</li>
+<li><strong>Check before moving on:</strong> The two diagonals of the frame, measured rail end to rail end, agree within 1 mm.</li>
+</ul>
+<h3>Step 27: Pivot blocks</h3>
+<ol>
+<li>The T-nuts for the first pair of blocks are already in the top slots of the rails, between the bolts.</li>
+<li>Slide two more into each rail from the bridge end for the second pair.</li>
+<li>Set a pivot block on each pair and nip it up with two M4 x 10.</li>
+<li>Measured along the rail from the bridge rod, the hole centres must be 260 mm toward the nut for the first pair of blocks and 22 mm past the bridge for the second pair, the same on both rails.</li>
+<li>They are tightened for good once the pivot rods are through.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pivot block</li>
+<li>Fasteners: 8 x M4 T-nut for 2020 profile, 6 mm slot, 8 x M4 x 10 BHCS</li>
+<li>Tools: 2.5 mm hex key, steel rule</li>
+<li><strong>Check before moving on:</strong> A pivot rod slides through each pair of blocks by hand.</li>
+</ul>
+<h3>Step 28: Servo and damper cables</h3>
+<ol>
+<li>Run each servo lead and damper lead along its bar to the rear rail, down inside the frame to the beam edge, out under the rail and along the duct.</li>
+<li>Tie each to its bar.</li>
+<li>Land them from the rear of the baseboard: servo signal wires to the Pico, their red and brown wires to the two lever connectors, damper pairs to the solenoid driver.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Servo lead, 4 x Damper cable</li>
+<li>Tools: Wire strippers, small screwdriver</li>
+<li><strong>Check before moving on:</strong> With power on, each servo moves to its centre and each solenoid clicks.</li>
+</ul>
+<p>Connections made in this step:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Cut length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lift servo E</td>
+<td>Lift servo E</td>
+<td>Signal to Pico GP16; red to the 5 V connector; brown to the ground connector</td>
+<td>3-core servo extension lead</td>
+<td>1.43 m</td>
+</tr>
+<tr>
+<td>damper E</td>
+<td>Damper solenoid E</td>
+<td>Solenoid driver, output 0 and V+</td>
+<td>2-core 24 AWG sheathed</td>
+<td>1.22 m</td>
+</tr>
+<tr>
+<td>lift servo A</td>
+<td>Lift servo A</td>
+<td>Signal to Pico GP17; red to the 5 V connector; brown to the ground connector</td>
+<td>3-core servo extension lead</td>
+<td>1.50 m</td>
+</tr>
+<tr>
+<td>damper A</td>
+<td>Damper solenoid A</td>
+<td>Solenoid driver, output 1 and V+</td>
+<td>2-core 24 AWG sheathed</td>
+<td>1.13 m</td>
+</tr>
+<tr>
+<td>lift servo D</td>
+<td>Lift servo D</td>
+<td>Signal to Pico GP18; red to the 5 V connector; brown to the ground connector</td>
+<td>3-core servo extension lead</td>
+<td>1.34 m</td>
+</tr>
+<tr>
+<td>damper D</td>
+<td>Damper solenoid D</td>
+<td>Solenoid driver, output 2 and V+</td>
+<td>2-core 24 AWG sheathed</td>
+<td>1.05 m</td>
+</tr>
+<tr>
+<td>lift servo G</td>
+<td>Lift servo G</td>
+<td>Signal to Pico GP19; red to the 5 V connector; brown to the ground connector</td>
+<td>3-core servo extension lead</td>
+<td>1.41 m</td>
+</tr>
+<tr>
+<td>damper G</td>
+<td>Damper solenoid G</td>
+<td>Solenoid driver, output 3 and V+</td>
+<td>2-core 24 AWG sheathed</td>
+<td>1.03 m</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Stage: Pickers</h2>
+<h3>Step 29: Picker units: arms and motors</h3>
+<ol>
+<li>On the bench, not in the gantry: there is no room to do this once the arm is over its servo.</li>
+<li>Screw each pick motor to its arm with four M3 x 10, cable exit toward the pivot.</li>
+<li>Label each lead.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pick arm, 4 x Pick motor</li>
+<li>Fasteners: 16 x M3 x 10 SHCS</li>
+<li>Tools: 2.5 mm hex key</li>
+<li><strong>Check before moving on:</strong> Each motor turns freely by hand and its lead leaves toward the pivot.</li>
+</ul>
+<h3>Step 30: Picker units: wheels</h3>
+<ol>
+<li>Still on the bench.</li>
+<li>The picks were drilled in Preparation.</li>
+<li>Slide four picks into each wheel and clamp each with an M3 x 12.</li>
+<li>Screw the wheel to its hub with four M3 x 30, then push the hub onto the motor shaft and tighten the set screw on the flat.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pick wheel body, 16 x Guitar picks, 4 x Shaft hub</li>
+<li>Fasteners: 16 x M3 x 12 SHCS, 16 x M3 x 30 SHCS, 4 x M3 x 4 set</li>
+<li>Tools: 1.5 and 2.5 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Every pick is clamped tight and the wheel runs true when spun.</li>
+</ul>
+<h3>Step 31: Lower the pickers in</h3>
+<ol>
+<li>Lower each finished picker unit into the gantry from above, motor first, until its pivot boss lines up with the pivot rod holes and the arm rests on its cam.</li>
+<li>Turn each wheel an eighth of a turn so no pick points straight down.</li>
+</ol>
+<ul>
+<li>Tools: None</li>
+<li><strong>Check before moving on:</strong> No pick touches anything and each arm rests on its cam.</li>
+</ul>
+<h3>Step 32: Pivot rods</h3>
+<ol>
+<li>Drop the printed spacers in between the arms and the pivot blocks, lined up with the holes.</li>
+<li>Push each pivot rod in through one block, through the spacers and arms in turn, and out through the other block.</li>
+<li>Lock with a collar at each end, then tighten the blocks.</li>
+<li>Every arm must lift freely and drop back onto its cam.</li>
+</ol>
+<ul>
+<li>Parts: 6 x Arm spacer, 2 x Pivot rod, 4 x Shaft collar</li>
+<li>Fasteners: 4 x M4 x 4 set</li>
+<li>Tools: 2 and 2.5 mm hex keys</li>
+<li><strong>Check before moving on:</strong> Each arm lifts freely and drops back onto its cam under its own weight.</li>
+</ul>
+<h3>Step 33: Pick motor cables</h3>
+<ol>
+<li>Run each pick motor lead along its arm toward the pivot and tie it there with a loop of slack so the arm can lift.</li>
+<li>Then down inside the frame to the beam edge, out under the rear rail and along the duct to its driver.</li>
+<li>With the mains unplugged, land the motor leads at their drivers, bare twisted strands.</li>
+<li>Finish the pickup leads by the jack, with no soldering: the four red cores into the supply connector, the four shields into the ground connector, and the four resistor ends into the signal connector.</li>
+<li>Fit the duct lid.</li>
+</ol>
+<ul>
+<li>Parts: 4 x Pick motor lead</li>
+<li>Tools: Wire strippers, small screwdriver, multimeter</li>
+<li><strong>Check before moving on:</strong> With power on, each pick motor steps a quarter turn at a time. Lifting an arm by hand does not pull its lead tight.</li>
+</ul>
+<p>Connections made in this step:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Cut length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pick motor E</td>
+<td>Pick motor E</td>
+<td>Driver PE: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.71 m</td>
+</tr>
+<tr>
+<td>pick motor A</td>
+<td>Pick motor A</td>
+<td>Driver PA: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.73 m</td>
+</tr>
+<tr>
+<td>pick motor D</td>
+<td>Pick motor D</td>
+<td>Driver PD: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.52 m</td>
+</tr>
+<tr>
+<td>pick motor G</td>
+<td>Pick motor G</td>
+<td>Driver PG: 1A, 1B, 2A, 2B</td>
+<td>motor's own 4-wire lead</td>
+<td>0.55 m</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Stage: Strings and setup</h2>
+<h3>Step 34: Strings</h3>
+<ol>
+<li>Park every carriage at the nut, where the ramps hold its clamp open about 3 mm.</li>
+<li>Check no pick points down.</li>
+<li>Feed the plain end of each string through its hole in the anchor profile from behind, so the ball end seats in the rear slot, over the bridge rod, past the pick wheel and over the pickup, under its damper, between the roller and the fret pin of its carriage, over the nut rod and onto its tuner.</li>
+<li>Tune E1 A1 D2 G2.</li>
+</ol>
+<ul>
+<li>Parts: 4 x String</li>
+<li>Tools: Tuner, side cutters</li>
+<li><strong>Check before moving on:</strong> Each string sits in its roller groove and passes under its damper without touching it.</li>
+</ul>
+<h3>Step 35: Set-up</h3>
+<ol>
+<li>With power off, check every carriage slides freely end to end.</li>
+<li>Power on and enable the drivers.</li>
+<li>Home each carriage onto its switch; if a switch does not click, loosen the nut block and move it a millimetre. Set the travel limit in the software 2 mm past fret 17: the carriage is 4.3 mm from the damper at fret 17.</li>
+<li>Send each lift servo to centre, fit the cam screws, then find the servo angle where the pick tips reach 2 mm below the string.</li>
+<li>Loosen each damper mount's M4 screw and slide the mount until its felt sits 1 mm above its string.</li>
+<li>Pluck each string at fret 12 and move the bridge bar if the octave is not true.</li>
+<li>Plug the jack into an amplifier and pluck each string: all four should sound at about the same level, with no loud hum when the motors are energised.</li>
+</ol>
+<ul>
+<li>Tools: Tuner, feeler gauge or 1 mm shim, laptop on the Pi</li>
+<li><strong>Check before moving on:</strong> Every string plays a clean note at frets 1, 12 and 17.</li>
+</ul><footer>Robot bass design study. Documents are generated from the same model as the 3D view.</footer></main></body></html>

@@ -1,0 +1,445 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stress and motion checks · Robot bass</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#dcd9d0;--acc:#b4530a;--card:#fff;--warn:#fff4d6;--warnl:#e0b84a}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a3a199;--line:#33322e;--acc:#f0a35a;--card:#1f1f1d;--warn:#33290c;--warnl:#7a611a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+nav{border-bottom:1px solid var(--line);background:var(--card)}nav div{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a.on{color:var(--acc)}
+h1{font-size:30px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:17px;margin:26px 0 6px}
+a{color:var(--acc)}p,li{max-width:72ch}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mut);font-size:14px}
+.big{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}footer{color:var(--mut);font-size:13px;margin-top:50px}
+</style></head><body><nav><div><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html" class=on>Stress checks</a><a href="files.html">CAD files</a></div></nav><main><div class="warn"><b>Design study: nothing here has been built or tested.</b> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</div><h1>Robot bass v4: dynamics and stress check</h1>
+<p>Time-stepped models built from part data where I had it and estimates where I did not. Nothing was measured on hardware.</p>
+<h2>1. Carriage axis: stepper, belt and carriage</h2>
+<p>Carriage 189 g, rotor equal to 202 g at the belt, belt stiffness 12 kN per unit stretch (estimate), sliding drag 1.5 N. A move counts as done when the carriage stays within 0.1 mm of its target. The acceleration is the highest that keeps the motor's lag under 70° of the 180° at which it loses steps.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Best acceleration</th>
+<th>Move time</th>
+<th>Earlier estimate</th>
+<th>Peak lag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 mm</td>
+<td>85 m/s²</td>
+<td>31 ms</td>
+<td>26 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>25 mm</td>
+<td>49 m/s²</td>
+<td>56 ms</td>
+<td>40 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>one fret at the nut (48 mm)</td>
+<td>53 m/s²</td>
+<td>69 ms</td>
+<td>60 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>100 mm</td>
+<td>53 m/s²</td>
+<td>121 ms</td>
+<td>103 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>five frets (216 mm)</td>
+<td>53 m/s²</td>
+<td>226 ms</td>
+<td>199 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>350 mm</td>
+<td>53 m/s²</td>
+<td>340 ms</td>
+<td>311 ms</td>
+<td>70°</td>
+</tr>
+<tr>
+<td>full length (541 mm)</td>
+<td>53 m/s²</td>
+<td>499 ms</td>
+<td>470 ms</td>
+<td>70°</td>
+</tr>
+</tbody>
+</table></div>
+<p>How the one-fret move changes if my estimates are off:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Move time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As modelled</td>
+<td>69 ms</td>
+</tr>
+<tr>
+<td>Belt half as stiff</td>
+<td>87 ms</td>
+</tr>
+<tr>
+<td>Belt twice as stiff</td>
+<td>61 ms</td>
+</tr>
+<tr>
+<td>Carriage 50% heavier</td>
+<td>93 ms</td>
+</tr>
+<tr>
+<td>Carriage at the far end of the belt</td>
+<td>92 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pushing the one-fret move 60% harder than its best acceleration: peak lag 104°, outside the limit.</p>
+<p><img alt="One-fret move" src="dynamics_one_fret.png" /></p>
+<p>Test lines re-planned with these move times (design D, roller clamp with dampers):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Tempo</th>
+<th>Notes</th>
+<th>Late</th>
+<th>Worst late</th>
+<th>Cut short</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eighth-note roots</td>
+<td>120</td>
+<td>32</td>
+<td>0</td>
+<td>0 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Walking quarter notes, 12-bar blues</td>
+<td>160</td>
+<td>48</td>
+<td>0</td>
+<td>0 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sixteenth-note octaves</td>
+<td>110</td>
+<td>64</td>
+<td>0</td>
+<td>7 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Syncopated sixteenths with rests</td>
+<td>100</td>
+<td>44</td>
+<td>0</td>
+<td>0 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Chromatic run in sixteenths</td>
+<td>120</td>
+<td>49</td>
+<td>3</td>
+<td>13 ms</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Eighth notes leaping up to two octaves</td>
+<td>120</td>
+<td>16</td>
+<td>0</td>
+<td>0 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>One note repeated in fast sixteenths</td>
+<td>160</td>
+<td>32</td>
+<td>0</td>
+<td>0 ms</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Clamp lever leaving the ramp</h2>
+<p>The carriage accelerates away from its park position; the ramp lets the lever down and the spring presses the roller onto the string. Seated means the string stays pinched on the fret roller.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Carriage acceleration</th>
+<th>Off the ramp</th>
+<th>Seated</th>
+<th>Bounces</th>
+<th>Peak pinch force</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 m/s²</td>
+<td>20.0 ms</td>
+<td>20.8 ms</td>
+<td>1</td>
+<td>15 N</td>
+</tr>
+<tr>
+<td>60 m/s²</td>
+<td>11.5 ms</td>
+<td>12.5 ms</td>
+<td>1</td>
+<td>23 N</td>
+</tr>
+<tr>
+<td>120 m/s²</td>
+<td>8.2 ms</td>
+<td>9.4 ms</td>
+<td>1</td>
+<td>31 N</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Pick arm on its cam</h2>
+<p>A rigid pick would never release the string, so the pluck is set by how the plectrum bends. I modelled a whole 0.73 mm pick, about 22 mm wide where it leaves the wheel, with 18 mm free.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>String</th>
+<th>String pulled aside before it slips off</th>
+<th>Force on the pick</th>
+<th>Part that lifts the arm</th>
+<th>Arm rises at the pick</th>
+<th>Time off the cam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E</td>
+<td>2.7 mm</td>
+<td>3.8 N</td>
+<td>0.3 N</td>
+<td>0.00 mm</td>
+<td>0.0 ms</td>
+</tr>
+<tr>
+<td>A</td>
+<td>1.9 mm</td>
+<td>3.8 N</td>
+<td>0.2 N</td>
+<td>0.00 mm</td>
+<td>0.0 ms</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1.9 mm</td>
+<td>3.8 N</td>
+<td>0.2 N</td>
+<td>0.00 mm</td>
+<td>0.0 ms</td>
+</tr>
+<tr>
+<td>G</td>
+<td>1.8 mm</td>
+<td>3.8 N</td>
+<td>0.2 N</td>
+<td>0.00 mm</td>
+<td>0.0 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arm's weight presses on the cam with 13.5 N. The cam is 25 mm from the pivot and the pick 125 mm, so anything at the cam is magnified 5 times at the pick.
+Peak torque the pick motor must supply is 0.139 N·m, against 0.41 N·m available at low speed.</p>
+<h2>4. Stress and stiffness</h2>
+<p>Total string tension 768 N, acting 79 mm above the beam's centre. Margin is the limit divided by the result.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Margin</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beam, bending plus compression</td>
+<td>3.2 MPa</td>
+<td>241 MPa yield</td>
+<td>75x</td>
+<td>Stress is trivial; stiffness is what matters</td>
+</tr>
+<tr>
+<td>Beam bow at mid-length</td>
+<td>0.20 mm</td>
+<td>1.0 mm string-to-roller gap</td>
+<td>4.9x</td>
+<td>Changes the gap fret by fret; see the table below</td>
+</tr>
+<tr>
+<td>Beam buckling</td>
+<td>768 N</td>
+<td>220 kN</td>
+<td>287x</td>
+<td></td>
+</tr>
+<tr>
+<td>Beam first bending resonance</td>
+<td>163 Hz</td>
+<td>notes span 41 to 262 Hz</td>
+<td></td>
+<td>Inside the playing range; a note near it may sound uneven</td>
+</tr>
+<tr>
+<td>Anchor profile (hollow 1530), bending where it leaves the beam end</td>
+<td>1.2 MPa</td>
+<td>240 MPa yield</td>
+<td>208x</td>
+<td>Counts only two 2.5 mm skins; the real section is stronger</td>
+</tr>
+<tr>
+<td>Anchor profile, pull on each of four 5/16-18 screws</td>
+<td>576 N</td>
+<td>about 13 kN (stainless screw)</td>
+<td>23x</td>
+<td>Thread in the beam's end hole, 15 mm deep, is of the same order; not confirmed</td>
+</tr>
+<tr>
+<td>Anchor profile, under a string's ball end</td>
+<td>13.2 MPa</td>
+<td>240 MPa yield</td>
+<td>18x</td>
+<td></td>
+</tr>
+<tr>
+<td>Anchor profile, ball end punching through a 3 mm wall</td>
+<td>3.7 MPa</td>
+<td>about 140 MPa shear</td>
+<td>38x</td>
+<td>Wall thickness assumed; check 80/20's drawing</td>
+</tr>
+<tr>
+<td>Headstock plate (aluminium), bending at the tuner holes</td>
+<td>5.9 MPa</td>
+<td>240 MPa yield</td>
+<td>41x</td>
+<td></td>
+</tr>
+<tr>
+<td>Headstock plate, pull on each rear M5 screw</td>
+<td>140 N</td>
+<td>about 8 kN proof load</td>
+<td>57x</td>
+<td></td>
+</tr>
+<tr>
+<td>Tuner post (11 mm), bending</td>
+<td>20 MPa</td>
+<td>400 MPa</td>
+<td>20x</td>
+<td></td>
+</tr>
+<tr>
+<td>Printed bridge bar, under the rod at one string</td>
+<td>1.31 MPa (95 N)</td>
+<td>8 MPa sustained</td>
+<td>6.1x</td>
+<td>Compression only</td>
+</tr>
+<tr>
+<td>Printed idler post, bending at its base</td>
+<td>2.0 MPa</td>
+<td>8 MPa sustained</td>
+<td>4.0x</td>
+<td>With 30 N belt tension per run (my choice)</td>
+</tr>
+<tr>
+<td>Pick arm, bending at the cam</td>
+<td>0.17 MPa</td>
+<td>8 MPa sustained</td>
+<td>48x</td>
+<td></td>
+</tr>
+<tr>
+<td>Pick arm with motor, bounce resonance</td>
+<td>174 Hz</td>
+<td>notes span 41 to 262 Hz</td>
+<td></td>
+<td>Still inside the playing range if printed; about 2.4 times higher in aluminium</td>
+</tr>
+<tr>
+<td>Lift servo, torque to hold the arm on the cam</td>
+<td>0.51 kg·cm</td>
+<td>1.8 kg·cm stall at 4.8 V</td>
+<td>3.5x</td>
+<td>Cam offset 3.7 mm</td>
+</tr>
+<tr>
+<td>Pivot rod, bending</td>
+<td>19 MPa</td>
+<td>400 MPa</td>
+<td>21x</td>
+<td></td>
+</tr>
+<tr>
+<td>Rail block, twisting load from the belt</td>
+<td>0.5 N·m</td>
+<td>about 36 N·m rated [D]</td>
+<td>72x</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>String-to-roller gap lost to beam bow, by carriage position:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fret</th>
+<th>Gap lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.04 mm</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.15 mm</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0.20 mm</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.20 mm</td>
+</tr>
+<tr>
+<td>17</td>
+<td>0.19 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>The strings now bend 7.6 degrees over the nut and 24.5 degrees over the bridge, pressing on the rods with 30 to 95 N for the tightest string.</p><footer>Robot bass design study. Documents are generated from the same model as the 3D view.</footer></main></body></html>
