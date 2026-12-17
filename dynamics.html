@@ -1,31 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stress and motion checks · Robot bass</title><style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#dcd9d0;--acc:#b4530a;--card:#fff;--warn:#fff4d6;--warnl:#e0b84a}
-@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a3a199;--line:#33322e;--acc:#f0a35a;--card:#1f1f1d;--warn:#33290c;--warnl:#7a611a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
-nav{border-bottom:1px solid var(--line);background:var(--card)}nav div{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 18px}
-nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a.on{color:var(--acc)}
-h1{font-size:30px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:17px;margin:26px 0 6px}
-a{color:var(--acc)}p,li{max-width:72ch}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
-.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-td{font-variant-numeric:tabular-nums}
-.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
-.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mut);font-size:14px}
-.big{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0}
-img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}footer{color:var(--mut);font-size:13px;margin-top:50px}
-</style></head><body><nav><div><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html" class=on>Stress checks</a><a href="files.html">CAD files</a></div></nav><main><div class="warn"><b>Design study: nothing here has been built or tested.</b> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</div><h1>Robot bass v4: dynamics and stress check</h1>
-<p>Time-stepped models built from part data where I had it and estimates where I did not. Nothing was measured on hardware.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stress and motion checks · Robot bass</title><meta name="description" content="A design for a machine that plays four bass strings by itself: 3D model, illustrated assembly guide, parts list, wiring and CAD files. Not built."><meta property="og:title" content="Stress and motion checks · Robot bass"><meta property="og:description" content="A design for a machine that plays four bass strings by itself: 3D model, illustrated assembly guide, parts list, wiring and CAD files. Not built."><meta property="og:image" content="img/hero.jpg"><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#5b5953;--line:#d6d3c9;--acc:#a34704;--onacc:#fff;--card:#fff;--warn:#fff4d6;--warnl:#b98d12;--ok:#e9f4ea;--okl:#3c7d45;--blue:#2b7de0}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#b0aea6;--line:#3a3935;--acc:#f3ae6c;--onacc:#1d1206;--card:#1f1f1d;--warn:#33290c;--warnl:#a8872a;--ok:#16261a;--okl:#6fb47a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:6px;z-index:9;font-weight:600}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}header.site nav{max-width:980px;margin:0 auto;padding:6px 12px;display:flex;flex-wrap:wrap;gap:2px 4px}
+header.site a{color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:6px}header.site a:hover{text-decoration:underline}header.site a[aria-current]{color:var(--acc);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:34px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:24px;line-height:1.25;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}h3{font-size:19px;margin:28px 0 6px}
+a{color:var(--acc);text-underline-offset:3px}p,li,dd{max-width:70ch}li{margin:4px 0}.lead{font-size:20px;line-height:1.5}.mut{color:var(--mut);font-size:15px}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:15px;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}.warn p{margin:0;max-width:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0;padding:0;list-style:none}.cards li{margin:0;max-width:none}
+.card{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.card span{color:var(--mut);font-size:15px}
+.big,button.big{display:inline-block;background:var(--acc);color:var(--onacc);padding:12px 20px;border-radius:8px;text-decoration:none;font:600 17px/1.2 inherit;font-family:inherit;border:0;cursor:pointer;margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#f3f2ee;display:block}figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.stage3d{position:relative;margin:18px 0 6px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f2ee}
+.stage3d img,.stage3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;object-fit:cover}
+.stage3d .over{position:absolute;inset:auto 0 0 0;padding:14px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0;padding:0;list-style:none;counter-reset:how}.how li{margin:0;max-width:none}.how h3{margin:10px 0 2px}.how p{margin:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px 14px;margin:18px 0}.toc h2{border:0;margin:10px 0 0;padding:0;font-size:19px}
+.toc h3{font-size:15px;margin:14px 0 2px;color:var(--mut)}.toc ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 6px}.toc li{margin:0}.toc ol a{display:inline-block;padding:5px 8px;border-radius:6px;font-size:15px}
+.step{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 20px 16px;margin:22px 0}
+.step h3{font-size:22px;margin:14px 0 12px;display:flex;align-items:center;gap:12px;line-height:1.25}
+.num{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:18px;font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 12px}
+.key{display:inline-block;width:.8em;height:.8em;border-radius:2px;background:var(--blue);vertical-align:baseline;margin-right:2px}
+.step ol{padding-left:1.4em}.step ol li{margin:8px 0;padding-left:4px}.step ul.meta{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px solid var(--line);font-size:15px}.step ul.meta li{max-width:none;margin:6px 0}
+.step ul.meta li.check{background:var(--ok);border-left:4px solid var(--okl);padding:10px 12px;border-radius:6px;margin-top:12px;font-size:16px}
+.stepnav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:14px 0 0;max-width:none}
+footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){body{font-size:16px}h1{font-size:28px}.step{padding:4px 14px 14px}}
+@media print{header.site,.skip,.stepnav,.toc,.stage3d .over{display:none}.step{break-inside:avoid;border:0;padding:0}body{font-size:11pt}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><nav aria-label="Site"><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html" aria-current=page>Stress checks</a><a href="files.html">CAD files</a></nav></header><main id="main"><div class="warn" role="note"><p><strong>Design study: nothing here has been built or tested.</strong> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</p></div><h1>Stress and motion checks</h1>
+<p>Time-stepped models built from published part data where it exists and estimates elsewhere. Nothing was measured on hardware.</p>
 <h2>1. Carriage axis: stepper, belt and carriage</h2>
 <p>Carriage 189 g, rotor equal to 202 g at the belt, belt stiffness 12 kN per unit stretch (estimate), sliding drag 1.5 N. A move counts as done when the carriage stays within 0.1 mm of its target. The acceleration is the highest that keeps the motor's lag under 70° of the 180° at which it loses steps.</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 1, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Move</th>
-<th>Best acceleration</th>
-<th>Move time</th>
-<th>Earlier estimate</th>
-<th>Peak lag</th>
+<th scope="col">Move</th>
+<th scope="col">Best acceleration</th>
+<th scope="col">Move time</th>
+<th scope="col">Earlier estimate</th>
+<th scope="col">Peak lag</th>
 </tr>
 </thead>
 <tbody>
@@ -80,12 +102,12 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<p>How the one-fret move changes if my estimates are off:</p>
-<div class="tw"><table>
+<p>How the one-fret move changes if the estimates are off:</p>
+<div class="tw" role="region" aria-label="Table 2, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Case</th>
-<th>Move time</th>
+<th scope="col">Case</th>
+<th scope="col">Move time</th>
 </tr>
 </thead>
 <tbody>
@@ -112,17 +134,17 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tbody>
 </table></div>
 <p>Pushing the one-fret move 60% harder than its best acceleration: peak lag 104°, outside the limit.</p>
-<p><img alt="One-fret move" src="dynamics_one_fret.png" /></p>
+<p><img alt="One-fret move" src="dynamics_one_fret.png" loading="lazy"></p>
 <p>Test lines re-planned with these move times (design D, roller clamp with dampers):</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 3, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Line</th>
-<th>Tempo</th>
-<th>Notes</th>
-<th>Late</th>
-<th>Worst late</th>
-<th>Cut short</th>
+<th scope="col">Line</th>
+<th scope="col">Tempo</th>
+<th scope="col">Notes</th>
+<th scope="col">Late</th>
+<th scope="col">Worst late</th>
+<th scope="col">Cut short</th>
 </tr>
 </thead>
 <tbody>
@@ -186,14 +208,14 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </table></div>
 <h2>2. Clamp lever leaving the ramp</h2>
 <p>The carriage accelerates away from its park position; the ramp lets the lever down and the spring presses the roller onto the string. Seated means the string stays pinched on the fret roller.</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 4, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Carriage acceleration</th>
-<th>Off the ramp</th>
-<th>Seated</th>
-<th>Bounces</th>
-<th>Peak pinch force</th>
+<th scope="col">Carriage acceleration</th>
+<th scope="col">Off the ramp</th>
+<th scope="col">Seated</th>
+<th scope="col">Bounces</th>
+<th scope="col">Peak pinch force</th>
 </tr>
 </thead>
 <tbody>
@@ -221,16 +243,16 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tbody>
 </table></div>
 <h2>3. Pick arm on its cam</h2>
-<p>A rigid pick would never release the string, so the pluck is set by how the plectrum bends. I modelled a whole 0.73 mm pick, about 22 mm wide where it leaves the wheel, with 18 mm free.</p>
-<div class="tw"><table>
+<p>A rigid pick would never release the string, so the pluck is set by how the plectrum bends. The model uses a whole 0.73 mm pick, about 22 mm wide where it leaves the wheel, with 18 mm free.</p>
+<div class="tw" role="region" aria-label="Table 5, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>String</th>
-<th>String pulled aside before it slips off</th>
-<th>Force on the pick</th>
-<th>Part that lifts the arm</th>
-<th>Arm rises at the pick</th>
-<th>Time off the cam</th>
+<th scope="col">String</th>
+<th scope="col">String pulled aside before it slips off</th>
+<th scope="col">Force on the pick</th>
+<th scope="col">Part that lifts the arm</th>
+<th scope="col">Arm rises at the pick</th>
+<th scope="col">Time off the cam</th>
 </tr>
 </thead>
 <tbody>
@@ -272,14 +294,14 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 Peak torque the pick motor must supply is 0.139 N·m, against 0.41 N·m available at low speed.</p>
 <h2>4. Stress and stiffness</h2>
 <p>Total string tension 768 N, acting 79 mm above the beam's centre. Margin is the limit divided by the result.</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 6, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Check</th>
-<th>Result</th>
-<th>Limit</th>
-<th>Margin</th>
-<th>Note</th>
+<th scope="col">Check</th>
+<th scope="col">Result</th>
+<th scope="col">Limit</th>
+<th scope="col">Margin</th>
+<th scope="col">Note</th>
 </tr>
 </thead>
 <tbody>
@@ -372,7 +394,7 @@ Peak torque the pick motor must supply is 0.139 N·m, against 0.41 N·m availabl
 <td>2.0 MPa</td>
 <td>8 MPa sustained</td>
 <td>4.0x</td>
-<td>With 30 N belt tension per run (my choice)</td>
+<td>With 30 N belt tension per run (a design choice)</td>
 </tr>
 <tr>
 <td>Pick arm, bending at the cam</td>
@@ -412,11 +434,11 @@ Peak torque the pick motor must supply is 0.139 N·m, against 0.41 N·m availabl
 </tbody>
 </table></div>
 <p>String-to-roller gap lost to beam bow, by carriage position:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 7, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Fret</th>
-<th>Gap lost</th>
+<th scope="col">Fret</th>
+<th scope="col">Gap lost</th>
 </tr>
 </thead>
 <tbody>
@@ -442,4 +464,4 @@ Peak torque the pick motor must supply is 0.139 N·m, against 0.41 N·m availabl
 </tr>
 </tbody>
 </table></div>
-<p>The strings now bend 7.6 degrees over the nut and 24.5 degrees over the bridge, pressing on the rods with 30 to 95 N for the tightest string.</p><footer>Robot bass design study. Documents are generated from the same model as the 3D view.</footer></main></body></html>
+<p>The strings now bend 7.6 degrees over the nut and 24.5 degrees over the bridge, pressing on the rods with 30 to 95 N for the tightest string.</p><footer>Robot bass design study. The documents and pictures come from the same model as the 3D view.</footer></main></body></html>

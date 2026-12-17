@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robot bass v4: build model</title>
+<title>3D model · Robot bass</title><meta name="description" content="A design for a machine that plays four bass strings by itself: 3D model, illustrated assembly guide, parts list, wiring and CAD files. Not built.">
 <style>
 :root { --bg:#e9e8e3; --fg:#1f1f1d; --mut:#66665f; --line:#cfcec7; --acc:#1d6fb8; --panel:#fffffff0; --chip:#eceae4; }
 @media (prefers-color-scheme: dark) { :root { --bg:#202021; --fg:#ecebe6; --mut:#a3a29b; --line:#414140; --acc:#6cb2f0; --panel:#28282af0; --chip:#363637; } }
@@ -38,7 +38,7 @@ label { color:var(--mut); display:flex; gap:6px; align-items:center; }
 #asm .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;right:14px;bottom:70px;z-index:99;background:rgba(30,30,30,.85);color:#eee;font:13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid #555">← Overview and documents · design only, not built</a>
+<body><style>.embed #wrap{min-height:0!important}.embed #top,.embed #bot,.embed #hud,.embed #backlink{display:none!important}#zoomer{display:none;position:fixed;right:12px;bottom:12px;z-index:99;gap:6px}.embed #zoomer{display:flex}#zoomer button{width:44px;height:44px;border-radius:8px;border:1px solid #777;background:rgba(255,255,255,.92);color:#111;font:600 22px system-ui;cursor:pointer}</style><a id="backlink" href="index.html" style="position:fixed;right:14px;bottom:70px;z-index:99;background:rgba(30,30,30,.9);color:#fff;font:14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;text-decoration:none;border:1px solid #777">← Overview and documents · design only, not built</a><div id="zoomer"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
 <div id="wrap">
   <canvas id="cv" aria-label="Detailed 3D model of the robot bass"></canvas>
   <div class="panel bar" id="top">
@@ -348,5 +348,15 @@ $('a_seek').oninput = e => { asmDir = 0; asm = NS * e.target.value / 1000; rende
 addEventListener('resize', render);
 setView('whole'); look(); load();
 </script>
-</body>
+<script>(function(){var q=new URLSearchParams(location.search),c=document.querySelector("canvas");
+if(c){c.setAttribute("role","img");c.setAttribute("aria-label","Interactive 3D model of the robot bass. The same information is in the assembly guide and parts list pages.");}
+if(q.has("embed")){document.documentElement.classList.add("embed");
+ c.addEventListener("wheel",function(e){if(!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation();},true);
+ var z=function(f){orbit.r=Math.min(5000,Math.max(60,orbit.r*f));render();};
+ setView("whole");orbit.r=1500;
+ document.getElementById("zin").onclick=function(){z(0.8)};document.getElementById("zout").onclick=function(){z(1.25)};render();}
+window.addEventListener("resize",function(){render()});
+var s=parseInt(q.get("step"),10);
+if(s>=1&&s<=NS){document.getElementById("asmbtn").click();asmDir=0;asm=s;render();follow(s);}
+})();</script></body>
 </html>

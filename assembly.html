@@ -1,21 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly guide · Robot bass</title><style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#66645e;--line:#dcd9d0;--acc:#b4530a;--card:#fff;--warn:#fff4d6;--warnl:#e0b84a}
-@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a3a199;--line:#33322e;--acc:#f0a35a;--card:#1f1f1d;--warn:#33290c;--warnl:#7a611a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
-nav{border-bottom:1px solid var(--line);background:var(--card)}nav div{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 18px}
-nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a.on{color:var(--acc)}
-h1{font-size:30px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:17px;margin:26px 0 6px}
-a{color:var(--acc)}p,li{max-width:72ch}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
-.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-td{font-variant-numeric:tabular-nums}
-.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
-.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mut);font-size:14px}
-.big{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0}
-img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}footer{color:var(--mut);font-size:13px;margin-top:50px}
-</style></head><body><nav><div><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html" class=on>Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></div></nav><main><div class="warn"><b>Design study: nothing here has been built or tested.</b> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</div><h1>Robot bass v4: assembly guide</h1>
-<p>35 steps in seven stages, in the order the viewer's assembly animation plays them. Taking it apart is the same list backwards.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly guide · Robot bass</title><meta name="description" content="Illustrated 35-step assembly guide for the robot bass design, with cut, drill and print lists and a check after every step."><meta property="og:title" content="Assembly guide · Robot bass"><meta property="og:description" content="Illustrated 35-step assembly guide for the robot bass design, with cut, drill and print lists and a check after every step."><meta property="og:image" content="img/hero.jpg"><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1b;--mut:#5b5953;--line:#d6d3c9;--acc:#a34704;--onacc:#fff;--card:#fff;--warn:#fff4d6;--warnl:#b98d12;--ok:#e9f4ea;--okl:#3c7d45;--blue:#2b7de0}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#b0aea6;--line:#3a3935;--acc:#f3ae6c;--onacc:#1d1206;--card:#1f1f1d;--warn:#33290c;--warnl:#a8872a;--ok:#16261a;--okl:#6fb47a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:6px;z-index:9;font-weight:600}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}header.site nav{max-width:980px;margin:0 auto;padding:6px 12px;display:flex;flex-wrap:wrap;gap:2px 4px}
+header.site a{color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:6px}header.site a:hover{text-decoration:underline}header.site a[aria-current]{color:var(--acc);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:34px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-size:24px;line-height:1.25;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}h3{font-size:19px;margin:28px 0 6px}
+a{color:var(--acc);text-underline-offset:3px}p,li,dd{max-width:70ch}li{margin:4px 0}.lead{font-size:20px;line-height:1.5}.mut{color:var(--mut);font-size:15px}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:15px;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}.warn p{margin:0;max-width:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0;padding:0;list-style:none}.cards li{margin:0;max-width:none}
+.card{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--acc)}.card b{display:block;margin-bottom:2px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.card span{color:var(--mut);font-size:15px}
+.big,button.big{display:inline-block;background:var(--acc);color:var(--onacc);padding:12px 20px;border-radius:8px;text-decoration:none;font:600 17px/1.2 inherit;font-family:inherit;border:0;cursor:pointer;margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#f3f2ee;display:block}figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.stage3d{position:relative;margin:18px 0 6px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f2ee}
+.stage3d img,.stage3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;object-fit:cover}
+.stage3d .over{position:absolute;inset:auto 0 0 0;padding:14px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0;padding:0;list-style:none;counter-reset:how}.how li{margin:0;max-width:none}.how h3{margin:10px 0 2px}.how p{margin:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px 14px;margin:18px 0}.toc h2{border:0;margin:10px 0 0;padding:0;font-size:19px}
+.toc h3{font-size:15px;margin:14px 0 2px;color:var(--mut)}.toc ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 6px}.toc li{margin:0}.toc ol a{display:inline-block;padding:5px 8px;border-radius:6px;font-size:15px}
+.step{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 20px 16px;margin:22px 0}
+.step h3{font-size:22px;margin:14px 0 12px;display:flex;align-items:center;gap:12px;line-height:1.25}
+.num{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:18px;font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 12px}
+.key{display:inline-block;width:.8em;height:.8em;border-radius:2px;background:var(--blue);vertical-align:baseline;margin-right:2px}
+.step ol{padding-left:1.4em}.step ol li{margin:8px 0;padding-left:4px}.step ul.meta{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px solid var(--line);font-size:15px}.step ul.meta li{max-width:none;margin:6px 0}
+.step ul.meta li.check{background:var(--ok);border-left:4px solid var(--okl);padding:10px 12px;border-radius:6px;margin-top:12px;font-size:16px}
+.stepnav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:14px 0 0;max-width:none}
+footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){body{font-size:16px}h1{font-size:28px}.step{padding:4px 14px 14px}}
+@media print{header.site,.skip,.stepnav,.toc,.stage3d .over{display:none}.step{break-inside:avoid;border:0;padding:0}body{font-size:11pt}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><nav aria-label="Site"><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html" aria-current=page>Assembly guide</a><a href="parts.html">Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></nav></header><main id="main"><div class="warn" role="note"><p><strong>Design study: nothing here has been built or tested.</strong> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</p></div><h1>Assembly guide</h1>
+<p>35 steps in seven stages, in the order the 3D model's assembly animation plays them. Taking it apart is the same list backwards.</p>
 <p>Nothing here has been built yet, so treat the adjustments as starting points.</p>
 <p>Three rules run through the whole guide:</p>
 <ol>
@@ -23,13 +45,13 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li><strong>Every wired part gets its lead on the bench</strong>, soldered, sleeved and labelled, before the part is fitted. In place, a lead is only routed and landed at a screw terminal.</li>
 <li><strong>Every screw terminal is on the baseboard behind the instrument.</strong> Work on the wiring from the rear edge of the board, where nothing overhangs the terminals.</li>
 </ol>
-<h2>Preparation</h2>
+<nav class="toc" aria-label="Steps in this guide"><h2>Contents</h2><p class="mut"><a href="#preparation">Preparation: cut, drill and print lists, tools, software</a></p><h3>Stage 1: Frame</h3><ol><li><a href="#step-1">1. Join the beam</a></li><li><a href="#step-2">2. Baseboard and standoffs</a></li><li><a href="#step-3">3. Rails</a></li><li><a href="#step-4">4. Rail blocks</a></li><li><a href="#step-5">5. Gantry posts</a></li></ol><h3>Stage 2: Electronics on the baseboard</h3><ol><li><a href="#step-6">6. Duct, trays and brackets</a></li><li><a href="#step-7">7. Boards</a></li><li><a href="#step-8">8. Power parts</a></li><li><a href="#step-9">9. Board-to-board wiring</a></li><li><a href="#step-10">10. Bench test</a></li></ol><h3>Stage 3: String ends</h3><ol><li><a href="#step-11">11. Nut blocks and homing switches</a></li><li><a href="#step-12">12. Bridge bar and rods</a></li><li><a href="#step-13">13. Headstock</a></li><li><a href="#step-14">14. Anchor bar</a></li></ol><h3>Stage 4: Carriage drives</h3><ol><li><a href="#step-15">15. Motors</a></li><li><a href="#step-16">16. Idlers</a></li><li><a href="#step-17">17. Carriage bodies</a></li><li><a href="#step-18">18. Clamp levers</a></li><li><a href="#step-19">19. Belts</a></li><li><a href="#step-20">20. Carriage motor and switch cables</a></li></ol><h3>Stage 5: Pickups and gantry</h3><ol><li><a href="#step-21">21. Pickups</a></li><li><a href="#step-22">22. Pickup leads</a></li><li><a href="#step-23">23. Rear side rail</a></li><li><a href="#step-24">24. Damper bar</a></li><li><a href="#step-25">25. Servo bars</a></li><li><a href="#step-26">26. Front side rail</a></li><li><a href="#step-27">27. Pivot blocks</a></li><li><a href="#step-28">28. Servo and damper cables</a></li></ol><h3>Stage 6: Pickers</h3><ol><li><a href="#step-29">29. Picker units: arms and motors</a></li><li><a href="#step-30">30. Picker units: wheels</a></li><li><a href="#step-31">31. Lower the pickers in</a></li><li><a href="#step-32">32. Pivot rods</a></li><li><a href="#step-33">33. Pick motor cables</a></li></ol><h3>Stage 7: Strings and setup</h3><ol><li><a href="#step-34">34. Strings</a></li><li><a href="#step-35">35. Set-up</a></li></ol></nav><h2 id="preparation">Preparation</h2>
 <h3>Cut list</h3>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 1, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Stock</th>
-<th>Pieces</th>
+<th scope="col">Stock</th>
+<th scope="col">Pieces</th>
 </tr>
 </thead>
 <tbody>
@@ -74,11 +96,11 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <p>Cut plan for the four 500 mm lengths: lengths 1 and 2 give a side rail and a post each; length 3 gives the two servo bars and a post; length 4 gives the damper bar, a post and the four spacers. Length 3 has only about 14 mm to spare, so cut on the line.</p>
 <p>Cut the 2020 extrusion pieces square and to within 0.3 mm: the four posts must match each other, and so must the two servo bars.</p>
 <h3>Drill and tap list</h3>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 2, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Part</th>
-<th>Work</th>
+<th scope="col">Part</th>
+<th scope="col">Work</th>
 </tr>
 </thead>
 <tbody>
@@ -134,12 +156,12 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </table></div>
 <p>Deburr every hole and blow the swarf out of the slots before any part goes near the baseboard.</p>
 <h3>Print list</h3>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 3, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Part</th>
-<th>Qty</th>
-<th>File</th>
+<th scope="col">Part</th>
+<th scope="col">Qty</th>
+<th scope="col">File</th>
 </tr>
 </thead>
 <tbody>
@@ -237,13 +259,13 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </table></div>
 <h3>Check the T-nut screws before buying them</h3>
 <p>The inside shape of the beam's slot could not be confirmed from a drawing, so the screw lengths below are set for a T-nut whose threads sit 4 to 8 mm below the slot face. Before buying screws, drop one T-nut into a slot and measure with a depth gauge: from the face to the far side of the nut, and from the face to the bottom of the slot. Each screw must reach to within 1 mm of the far side of the nut and stop at least 0.5 mm short of the slot bottom. If a reach below does not fit what you measure, change that screw's length.</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 4, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Joint</th>
-<th>Screw</th>
-<th>Goes through</th>
-<th>Reach below the slot face</th>
+<th scope="col">Joint</th>
+<th scope="col">Screw</th>
+<th scope="col">Goes through</th>
+<th scope="col">Reach below the slot face</th>
 </tr>
 </thead>
 <tbody>
@@ -299,12 +321,12 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </table></div>
 <h3>Where things go on the baseboard</h3>
 <p>Stand in front of the instrument with the head (tuner) end on your left. X is measured from the left edge of the board, Y from the front edge. The <strong>nut line</strong> used throughout this guide is the centre of the nut rod: 160 mm from the head end of the beam.</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 5, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Item</th>
-<th>X</th>
-<th>Y</th>
+<th scope="col">Item</th>
+<th scope="col">X</th>
+<th scope="col">Y</th>
 </tr>
 </thead>
 <tbody>
@@ -374,55 +396,51 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Soldering iron and solder, heat-shrink, wire strippers, ferrule crimper, crimp tool for the supply plug, labels, tape</li>
 <li>Multimeter, tuner, a laptop to reach the Pi</li>
 </ul>
-<h2>Stage: Frame</h2>
-<h3>Step 1: Join the beam</h3>
+<h2 id="stage-1">Stage 1: Frame</h2>
+<section class="step" id="step-1" aria-labelledby="h-1"><h3 id="h-1"><span class="num" aria-hidden="true">1</span><span><span class="mut">Step 1 of 35</span><br>Join the beam</span></h3><div class="figs"><figure><img src="img/step1_in.jpg" width="960" height="600" loading="lazy" alt="Step 1, Join the beam: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step1.jpg" width="960" height="600" loading="lazy" alt="Step 1, Join the beam: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Lay the two profiles side by side upside down on a flat table, so the table lines up their top faces.</li>
 <li>At each of the three tie plate positions (60, 432 and 834 mm from the nut line) drop two T-nuts into each of the four slots now facing up, eight per plate, and bolt the plate across with eight M5 x 14.</li>
 <li>Press both profiles down onto the table while tightening.</li>
 </ol>
-<ul>
-<li>Parts: 2 x Beam, 3 x Tie plate</li>
-<li>Fasteners: 24 x M5 drop-in T-nut, 8 mm slot (40 series), 24 x M5 x 14 BHCS</li>
-<li>Tools: 3 mm hex key, straight edge</li>
-<li><strong>Check before moving on:</strong> Turned right way up, a straight edge across the two top faces shows no step at the joint.</li>
+<ul class="meta"><li><strong>Parts:</strong> 2 x Beam, 3 x Tie plate</li>
+<li><strong>Fasteners:</strong> 24 x M5 drop-in T-nut, 8 mm slot (40 series), 24 x M5 x 14 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key, straight edge</li>
+<li class="check"><strong>Check before moving on:</strong> Turned right way up, a straight edge across the two top faces shows no step at the joint.</li>
 </ul>
-<h3>Step 2: Baseboard and standoffs</h3>
+<p class="stepnav"><a href="viewer.html?step=1">Watch step 1 in the 3D model</a><a href="#step-2">Step 2 →</a></p></section><section class="step" id="step-2" aria-labelledby="h-2"><h3 id="h-2"><span class="num" aria-hidden="true">2</span><span><span class="mut">Step 2 of 35</span><br>Baseboard and standoffs</span></h3><div class="figs"><figure><img src="img/step2_in.jpg" width="960" height="600" loading="lazy" alt="Step 2, Baseboard and standoffs: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step2.jpg" width="960" height="600" loading="lazy" alt="Step 2, Baseboard and standoffs: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>The four holes in the baseboard were drilled and counterbored in Preparation; stick the bumpers on underneath.</li>
 <li>Lay the beam upside down, set the four standoffs on its bottom slots over drop-in T-nuts, lay the baseboard on top and drive an M5 x 35 through each hole.</li>
 <li>Turn the whole thing over.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Beam standoff, 1 x Baseboard</li>
-<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 35 BHCS</li>
-<li>Tools: 3 mm hex key</li>
-<li><strong>Check before moving on:</strong> The beam does not rock on its standoffs and sits parallel to the long edge of the board.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Beam standoff, 1 x Baseboard</li>
+<li><strong>Fasteners:</strong> 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 35 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key</li>
+<li class="check"><strong>Check before moving on:</strong> The beam does not rock on its standoffs and sits parallel to the long edge of the board.</li>
 </ul>
-<h3>Step 3: Rails</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a><a href="viewer.html?step=2">Watch step 2 in the 3D model</a><a href="#step-3">Step 3 →</a></p></section><section class="step" id="step-3" aria-labelledby="h-3"><h3 id="h-3"><span class="num" aria-hidden="true">3</span><span><span class="mut">Step 3 of 35</span><br>Rails</span></h3><div class="figs"><figure><img src="img/step3_in.jpg" width="960" height="600" loading="lazy" alt="Step 3, Rails: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step3.jpg" width="960" height="600" loading="lazy" alt="Step 3, Rails: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Drop 13 M3 T-nuts into each top slot.</li>
 <li>Set the rail on them with its first hole 22 mm from the nut line and put a screw in every second hole and in the last one.</li>
 <li>Start every screw loosely, then tighten from the middle outward.</li>
 <li>A rail that is not straight makes the carriage bind.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Linear rail, 4 x Rail screws and T-nuts</li>
-<li>Fasteners: 52 x M3 drop-in T-nut, 8 mm slot (40 series), 52 x M3 x 10 SHCS</li>
-<li>Tools: 2.5 mm hex key</li>
-<li><strong>Check before moving on:</strong> A straight edge along each rail shows no gap, and all four rails start the same distance from the end of the beam.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Linear rail, 4 x Rail screws and T-nuts</li>
+<li><strong>Fasteners:</strong> 52 x M3 drop-in T-nut, 8 mm slot (40 series), 52 x M3 x 10 SHCS</li>
+<li><strong>Tools:</strong> 2.5 mm hex key</li>
+<li class="check"><strong>Check before moving on:</strong> A straight edge along each rail shows no gap, and all four rails start the same distance from the end of the beam.</li>
 </ul>
-<h3>Step 4: Rail blocks</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a><a href="viewer.html?step=3">Watch step 3 in the 3D model</a><a href="#step-4">Step 4 →</a></p></section><section class="step" id="step-4" aria-labelledby="h-4"><h3 id="h-4"><span class="num" aria-hidden="true">4</span><span><span class="mut">Step 4 of 35</span><br>Rail blocks</span></h3><div class="figs"><figure><img src="img/step4_in.jpg" width="960" height="600" loading="lazy" alt="Step 4, Rail blocks: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step4.jpg" width="960" height="600" loading="lazy" alt="Step 4, Rail blocks: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Slide a block onto each rail from the bridge end without letting the balls fall out: keep the plastic keeper in until the block is on the rail.</li>
 <li>Each block should slide the full length at a light push of one finger.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Rail block</li>
-<li>Tools: None</li>
-<li><strong>Check before moving on:</strong> Each block slides the full rail at a light push, with no tight spot.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Rail block</li>
+<li><strong>Tools:</strong> None</li>
+<li class="check"><strong>Check before moving on:</strong> Each block slides the full rail at a light push, with no tight spot.</li>
 </ul>
-<h3>Step 5: Gantry posts</h3>
+<p class="stepnav"><a href="#step-3">← Step 3</a><a href="viewer.html?step=4">Watch step 4 in the 3D model</a><a href="#step-5">Step 5 →</a></p></section><section class="step" id="step-5" aria-labelledby="h-5"><h3 id="h-5"><span class="num" aria-hidden="true">5</span><span><span class="mut">Step 5 of 35</span><br>Gantry posts</span></h3><div class="figs"><figure><img src="img/step5_in.jpg" width="960" height="600" loading="lazy" alt="Step 5, Gantry posts: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step5.jpg" width="960" height="600" loading="lazy" alt="Step 5, Gantry posts: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Do this now, before the wiring duct goes on the baseboard: the rear posts' screws sit behind the duct afterwards.</li>
 <li>Drop two T-nuts into each side slot of the beam, 564 and 800 mm from the nut line.</li>
@@ -430,26 +448,24 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Under the head of the rear post screw nearer the nut, trap a 5 mm ring terminal crimped to 0.5 m of black 20 AWG wire: this is the frame ground, landed in the wiring step.</li>
 <li>Stand each post upright with a square before tightening.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Gantry spacer, 4 x Gantry post</li>
-<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 45 BHCS</li>
-<li>Tools: 3 mm hex key, square, steel rule</li>
-<li><strong>Check before moving on:</strong> All four posts are square to the beam and their tops are level with each other within 0.5 mm.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Gantry spacer, 4 x Gantry post</li>
+<li><strong>Fasteners:</strong> 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 45 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key, square, steel rule</li>
+<li class="check"><strong>Check before moving on:</strong> All four posts are square to the beam and their tops are level with each other within 0.5 mm.</li>
 </ul>
-<h2>Stage: Electronics on the baseboard</h2>
-<h3>Step 6: Duct, trays and brackets</h3>
+<p class="stepnav"><a href="#step-4">← Step 4</a><a href="viewer.html?step=5">Watch step 5 in the 3D model</a><a href="#step-6">Step 6 →</a></p></section><h2 id="stage-2">Stage 2: Electronics on the baseboard</h2>
+<section class="step" id="step-6" aria-labelledby="h-6"><h3 id="h-6"><span class="num" aria-hidden="true">6</span><span><span class="mut">Step 6 of 35</span><br>Duct, trays and brackets</span></h3><div class="figs"><figure><img src="img/step6_in.jpg" width="960" height="600" loading="lazy" alt="Step 6, Duct, trays and brackets: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step6.jpg" width="960" height="600" loading="lazy" alt="Step 6, Duct, trays and brackets: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Mark the positions from the table in Preparation with a pencil and rule.</li>
 <li>Screw the wiring duct to the baseboard behind the instrument.</li>
 <li>Screw down the two driver trays, the controller tray and the jack bracket with 3.5 x 13 wood screws.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Wiring duct, 2 x Driver tray, 1 x Controller tray, 1 x Jack bracket</li>
-<li>Fasteners: 19 x M3.5 x 13 flat</li>
-<li>Tools: Screwdriver, bradawl</li>
-<li><strong>Check before moving on:</strong> The duct is 45 mm behind the rear edge of the beam along its whole length, and clear of the two rear posts.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Wiring duct, 2 x Driver tray, 1 x Controller tray, 1 x Jack bracket</li>
+<li><strong>Fasteners:</strong> 19 x M3.5 x 13 flat</li>
+<li><strong>Tools:</strong> Screwdriver, bradawl</li>
+<li class="check"><strong>Check before moving on:</strong> The duct is 45 mm behind the rear edge of the beam along its whole length, and clear of the two rear posts.</li>
 </ul>
-<h3>Step 7: Boards</h3>
+<p class="stepnav"><a href="#step-5">← Step 5</a><a href="viewer.html?step=6">Watch step 6 in the 3D model</a><a href="#step-7">Step 7 →</a></p></section><section class="step" id="step-7" aria-labelledby="h-7"><h3 id="h-7"><span class="num" aria-hidden="true">7</span><span><span class="mut">Step 7 of 35</span><br>Boards</span></h3><div class="figs"><figure><img src="img/step7_in.jpg" width="960" height="600" loading="lazy" alt="Step 7, Boards: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step7.jpg" width="960" height="600" loading="lazy" alt="Step 7, Boards: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Solder the ten-pin header strip to each of the eight drivers, pins up, and stick a heatsink on each driver chip.</li>
 <li>Turn each driver trimmer to about 70 percent of its travel now, while it is easy to reach.</li>
@@ -457,13 +473,12 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Put the two carriage drivers for A and G on the tray at the head end and the other six on the long tray.</li>
 <li>All cutting, drilling and tapping was done in Preparation; never drill or file near the baseboard from here on, because metal swarf on the boards will short them.</li>
 </ol>
-<ul>
-<li>Parts: 8 x Stepper driver, 1 x Raspberry Pi Zero 2 W, 1 x Raspberry Pi Pico 2 on a screw-terminal breakout, 1 x Solenoid driver, 1 x 5 V regulator, 1 x 12 V regulator</li>
-<li>Fasteners: 36 x M2 x 8 SHCS, 6 x M2.5 x 6 SHCS, 4 x M3 x 8 SHCS</li>
-<li>Tools: Soldering iron, 1.5, 2 and 2.5 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Every board is tight on its posts and no board touches another.</li>
+<ul class="meta"><li><strong>Parts:</strong> 8 x Stepper driver, 1 x Raspberry Pi Zero 2 W, 1 x Raspberry Pi Pico 2 on a screw-terminal breakout, 1 x Solenoid driver, 1 x 5 V regulator, 1 x 12 V regulator</li>
+<li><strong>Fasteners:</strong> 36 x M2 x 8 SHCS, 6 x M2.5 x 6 SHCS, 4 x M3 x 8 SHCS</li>
+<li><strong>Tools:</strong> Soldering iron, 1.5, 2 and 2.5 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Every board is tight on its posts and no board touches another.</li>
 </ul>
-<h3>Step 8: Power parts</h3>
+<p class="stepnav"><a href="#step-6">← Step 6</a><a href="viewer.html?step=7">Watch step 7 in the 3D model</a><a href="#step-8">Step 8 →</a></p></section><section class="step" id="step-8" aria-labelledby="h-8"><h3 id="h-8"><span class="num" aria-hidden="true">8</span><span><span class="mut">Step 8 of 35</span><br>Power parts</span></h3><div class="figs"><figure><img src="img/step8_in.jpg" width="960" height="600" loading="lazy" alt="Step 8, Power parts: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step8.jpg" width="960" height="600" loading="lazy" alt="Step 8, Power parts: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Set the power supply on the board and fix it with the two printed straps.</li>
 <li>Screw down the two bus bars and the fuse holder, press two lever connectors between their ribs on the tray and tape three more beside the jack.</li>
@@ -471,13 +486,12 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Crimp the mating housing onto the red and black 16 AWG wires, with every +V pin of the plug joined to red and every -V pin to black, and plug it onto the supply's lead.</li>
 <li>Leave the mains lead unplugged.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Power supply, 2 x Supply strap, 1 x Supply connector, 2 x Bus bar, 1 x 24 V fuse, 5 x Lever connector, 1 x Output jack</li>
-<li>Fasteners: 10 x M3.5 x 13 flat</li>
-<li>Tools: Screwdriver, crimp tool, soldering iron, 13 mm spanner for the jack</li>
-<li><strong>Check before moving on:</strong> The supply cannot slide under its straps and its plug reaches the mating housing without strain.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Power supply, 2 x Supply strap, 1 x Supply connector, 2 x Bus bar, 1 x 24 V fuse, 5 x Lever connector, 1 x Output jack</li>
+<li><strong>Fasteners:</strong> 10 x M3.5 x 13 flat</li>
+<li><strong>Tools:</strong> Screwdriver, crimp tool, soldering iron, 13 mm spanner for the jack</li>
+<li class="check"><strong>Check before moving on:</strong> The supply cannot slide under its straps and its plug reaches the mating housing without strain.</li>
 </ul>
-<h3>Step 9: Board-to-board wiring</h3>
+<p class="stepnav"><a href="#step-7">← Step 7</a><a href="viewer.html?step=8">Watch step 8 in the 3D model</a><a href="#step-9">Step 9 →</a></p></section><section class="step" id="step-9" aria-labelledby="h-9"><h3 id="h-9"><span class="num" aria-hidden="true">9</span><span><span class="mut">Step 9 of 35</span><br>Board-to-board wiring</span></h3><div class="figs"><figure><img src="img/step9_in.jpg" width="960" height="600" loading="lazy" alt="Step 9, Board-to-board wiring: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step9.jpg" width="960" height="600" loading="lazy" alt="Step 9, Board-to-board wiring: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>First make the two logic harnesses on the bench, one per driver tray.</li>
 <li>STEP and DIR: one core of the multicore per pin, each ending in a socket-ended jumper lead soldered on and sleeved.</li>
@@ -492,20 +506,19 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Label both ends of every cable.</li>
 <li>Leave the mains lead unplugged.</li>
 </ol>
-<ul>
-<li>Parts: 14 x Power wiring, 7 x Logic cables</li>
-<li>Tools: Soldering iron, heat-shrink, wire strippers, ferrule crimper, screwdriver</li>
-<li><strong>Check before moving on:</strong> Tug every wire at its terminal. Every cable has a label at both ends. The two wires named above are still off.</li>
+<ul class="meta"><li><strong>Parts:</strong> 14 x Power wiring, 7 x Logic cables</li>
+<li><strong>Tools:</strong> Soldering iron, heat-shrink, wire strippers, ferrule crimper, screwdriver</li>
+<li class="check"><strong>Check before moving on:</strong> Tug every wire at its terminal. Every cable has a label at both ends. The two wires named above are still off.</li>
 </ul>
 <p>Connections made in this step:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 6, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Cable</th>
-<th>From</th>
-<th>To</th>
-<th>Type</th>
-<th>Cut length</th>
+<th scope="col">Cable</th>
+<th scope="col">From</th>
+<th scope="col">To</th>
+<th scope="col">Type</th>
+<th scope="col">Cut length</th>
 </tr>
 </thead>
 <tbody>
@@ -665,7 +678,7 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<h3>Step 10: Bench test</h3>
+<p class="stepnav"><a href="#step-8">← Step 8</a><a href="viewer.html?step=9">Watch step 9 in the 3D model</a><a href="#step-10">Step 10 →</a></p></section><section class="step" id="step-10" aria-labelledby="h-10"><h3 id="h-10"><span class="num" aria-hidden="true">10</span><span><span class="mut">Step 10 of 35</span><br>Bench test</span></h3><div class="figs"><figure><img src="img/step10.jpg" width="960" height="600" loading="lazy" alt="Step 10, Bench test: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Test the electronics now, while every board is in the open.</li>
 <li>With the mains lead still unplugged, check with a meter that the red and black bus bars are not shorted.</li>
@@ -677,119 +690,109 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Never connect or disconnect a motor with the power on: it can destroy the driver.</li>
 <li>Unplug before going on.</li>
 </ol>
-<ul>
-<li>Tools: Multimeter, small screwdriver for the trimmers, laptop on the Pi, one stepper motor</li>
-<li><strong>Check before moving on:</strong> 24 V, 5 V and 12 V read within 5 percent, and all eight drivers turned a motor. This needs the test program described under Software in Preparation.</li>
+<ul class="meta"><li><strong>Tools:</strong> Multimeter, small screwdriver for the trimmers, laptop on the Pi, one stepper motor</li>
+<li class="check"><strong>Check before moving on:</strong> 24 V, 5 V and 12 V read within 5 percent, and all eight drivers turned a motor. This needs the test program described under Software in Preparation.</li>
 </ul>
-<h2>Stage: String ends</h2>
-<h3>Step 11: Nut blocks and homing switches</h3>
+<p class="stepnav">0<a href="viewer.html?step=10">Watch step 10 in the 3D model</a><a href="#step-2">Step 2 →</a>0</p></section><h2 id="stage-3">Stage 3: String ends</h2>
+<section class="step" id="step-11" aria-labelledby="h-11"><h3 id="h-11"><span class="num" aria-hidden="true">11</span><span><span class="mut">Step 11 of 35</span><br>Nut blocks and homing switches</span></h3><div class="figs"><figure><img src="img/step11_in.jpg" width="960" height="600" loading="lazy" alt="Step 11, Nut blocks and homing switches: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step11.jpg" width="960" height="600" loading="lazy" alt="Step 11, Nut blocks and homing switches: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench, solder a two-core lead to the common and normally-open tags of each microswitch, sleeve the joints with heat-shrink and label the lead; the lengths are in the table at the cable step.</li>
 <li>Screw each switch to the tab of its nut block with two M2 x 10 screws, lever toward the bridge.</li>
 <li>Neither job can be done later: neighbouring blocks leave only 9 mm for a tool.</li>
 <li>Then bolt each nut block to its top slot with one M5 x 16, square to the rail, with the lead trailing toward the head end.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Nut block with ramps, 4 x Homing switch</li>
-<li>Fasteners: 8 x M2 x 10 SHCS, 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
-<li>Tools: Soldering iron, heat-shrink, 1.5 and 4 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Each switch clicks when its lever is pressed and reads closed on a meter at the far end of its lead.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Nut block with ramps, 4 x Homing switch</li>
+<li><strong>Fasteners:</strong> 8 x M2 x 10 SHCS, 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li><strong>Tools:</strong> Soldering iron, heat-shrink, 1.5 and 4 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Each switch clicks when its lever is pressed and reads closed on a meter at the far end of its lead.</li>
 </ul>
-<h3>Step 12: Bridge bar and rods</h3>
+<p class="stepnav">1<a href="viewer.html?step=11">Watch step 11 in the 3D model</a><a href="#step-2">Step 2 →</a>1</p></section><section class="step" id="step-12" aria-labelledby="h-12"><h3 id="h-12"><span class="num" aria-hidden="true">12</span><span><span class="mut">Step 12 of 35</span><br>Bridge bar and rods</span></h3><div class="figs"><figure><img src="img/step12_in.jpg" width="960" height="600" loading="lazy" alt="Step 12, Bridge bar and rods: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step12.jpg" width="960" height="600" loading="lazy" alt="Step 12, Bridge bar and rods: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Bolt the bridge bar to the four top slots, 863.6 mm from the nut blocks measured rod centre to rod centre.</li>
 <li>Lay the 6 mm rods in the nut blocks and the bridge bar.</li>
 <li>They are loose until the strings hold them down.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Bridge bar, 1 x Bridge rod, 1 x Nut rod</li>
-<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
-<li>Tools: 4 mm hex key, steel rule or tape</li>
-<li><strong>Check before moving on:</strong> Rod centre to rod centre is 863.6 mm at both edges of the beam.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Bridge bar, 1 x Bridge rod, 1 x Nut rod</li>
+<li><strong>Fasteners:</strong> 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li><strong>Tools:</strong> 4 mm hex key, steel rule or tape</li>
+<li class="check"><strong>Check before moving on:</strong> Rod centre to rod centre is 863.6 mm at both edges of the beam.</li>
 </ul>
-<h3>Step 13: Headstock</h3>
+<p class="stepnav">2<a href="viewer.html?step=12">Watch step 12 in the 3D model</a><a href="#step-2">Step 2 →</a>2</p></section><section class="step" id="step-13" aria-labelledby="h-13"><h3 id="h-13"><span class="num" aria-hidden="true">13</span><span><span class="mut">Step 13 of 35</span><br>Headstock</span></h3><div class="figs"><figure><img src="img/step13_in.jpg" width="960" height="600" loading="lazy" alt="Step 13, Headstock: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step13.jpg" width="960" height="600" loading="lazy" alt="Step 13, Headstock: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench, fit the four tuners to the headstock plate: post up through the hole from underneath, bushing screwed down from the top, one M2.5 screw into the housing.</li>
 <li>Then stack riser and plate on the head end and fix with eight M5 x 30 into T-nuts.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Headstock riser, 1 x Headstock plate, 4 x Tuning machine</li>
-<li>Fasteners: 4 x M2.5 x 6 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 30 BHCS</li>
-<li>Tools: 10 mm spanner for the bushings, 2 and 3 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Every tuner turns freely and its post is upright.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Headstock riser, 1 x Headstock plate, 4 x Tuning machine</li>
+<li><strong>Fasteners:</strong> 4 x M2.5 x 6 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 30 BHCS</li>
+<li><strong>Tools:</strong> 10 mm spanner for the bushings, 2 and 3 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Every tuner turns freely and its post is upright.</li>
 </ul>
-<h3>Step 14: Anchor bar</h3>
+<p class="stepnav">3<a href="viewer.html?step=13">Watch step 13 in the 3D model</a><a href="#step-2">Step 2 →</a>3</p></section><section class="step" id="step-14" aria-labelledby="h-14"><h3 id="h-14"><span class="num" aria-hidden="true">14</span><span><span class="mut">Step 14 of 35</span><br>Anchor bar</span></h3><div class="figs"><figure><img src="img/step14_in.jpg" width="960" height="600" loading="lazy" alt="Step 14, Anchor bar: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step14.jpg" width="960" height="600" loading="lazy" alt="Step 14, Anchor bar: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Stand the drilled anchor profile on edge against the end of the beam, lower edge level with the underside of the beam, and fix it with four 5/16-18 x 2-1/4 in screws and washers into the tapped end holes.</li>
 <li>Tighten firmly: this part takes all the string tension.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Anchor bar</li>
-<li>Fasteners: 4 x 5/16 in flat washer, 4 x 5/16-18 x 2-1/4 in BHCS</li>
-<li>Tools: 3/16 in hex key</li>
-<li><strong>Check before moving on:</strong> The profile sits flat against the beam end with no gap and its string holes line up with the four top slots.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Anchor bar</li>
+<li><strong>Fasteners:</strong> 4 x 5/16 in flat washer, 4 x 5/16-18 x 2-1/4 in BHCS</li>
+<li><strong>Tools:</strong> 3/16 in hex key</li>
+<li class="check"><strong>Check before moving on:</strong> The profile sits flat against the beam end with no gap and its string holes line up with the four top slots.</li>
 </ul>
-<h2>Stage: Carriage drives</h2>
-<h3>Step 15: Motors</h3>
+<p class="stepnav">4<a href="viewer.html?step=14">Watch step 14 in the 3D model</a><a href="#step-2">Step 2 →</a>4</p></section><h2 id="stage-4">Stage 4: Carriage drives</h2>
+<section class="step" id="step-15" aria-labelledby="h-15"><h3 id="h-15"><span class="num" aria-hidden="true">15</span><span><span class="mut">Step 15 of 35</span><br>Motors</span></h3><div class="figs"><figure><img src="img/step15_in.jpg" width="960" height="600" loading="lazy" alt="Step 15, Motors: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step15.jpg" width="960" height="600" loading="lazy" alt="Step 15, Motors: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Screw each carriage motor to its bracket with four M3 x 8, cable exit facing down.</li>
 <li>Push the pulley onto the shaft until the middle of its teeth is 11.65 mm from the motor's mounting face, and tighten its set screws (they come with the pulley), one on the flat.</li>
 <li>Bolt each bracket to the neighbouring lane's slot with two countersunk M5.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Motor bracket, 4 x Carriage motor, 4 x Drive pulley</li>
-<li>Fasteners: 4 x M3 x 4 set, 16 x M3 x 8 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 10 flat</li>
-<li>Tools: 1.5, 2.5 and 3 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Each pulley's teeth line up with the belt path when sighted along the rail, and both set screws are tight.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Motor bracket, 4 x Carriage motor, 4 x Drive pulley</li>
+<li><strong>Fasteners:</strong> 4 x M3 x 4 set, 16 x M3 x 8 SHCS, 8 x M5 drop-in T-nut, 8 mm slot (40 series), 8 x M5 x 10 flat</li>
+<li><strong>Tools:</strong> 1.5, 2.5 and 3 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Each pulley's teeth line up with the belt path when sighted along the rail, and both set screws are tight.</li>
 </ul>
-<h3>Step 16: Idlers</h3>
+<p class="stepnav">5<a href="viewer.html?step=15">Watch step 15 in the 3D model</a><a href="#step-2">Step 2 →</a>5</p></section><section class="step" id="step-16" aria-labelledby="h-16"><h3 id="h-16"><span class="num" aria-hidden="true">16</span><span><span class="mut">Step 16 of 35</span><br>Idlers</span></h3><div class="figs"><figure><img src="img/step16_in.jpg" width="960" height="600" loading="lazy" alt="Step 16, Idlers: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step16.jpg" width="960" height="600" loading="lazy" alt="Step 16, Idlers: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Put each idler on its post with an M5 x 30 and a nyloc nut, just loose enough to spin.</li>
 <li>Bolt the posts to the slots at the far end of each belt, finger tight for now.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Idler post, 4 x Idler pulley</li>
-<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 nyloc nut, 4 x M5 x 12 BHCS, 4 x M5 x 30 BHCS</li>
-<li>Tools: 3 mm hex key, 8 mm spanner</li>
-<li><strong>Check before moving on:</strong> Each idler spins freely with no wobble.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Idler post, 4 x Idler pulley</li>
+<li><strong>Fasteners:</strong> 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 nyloc nut, 4 x M5 x 12 BHCS, 4 x M5 x 30 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key, 8 mm spanner</li>
+<li class="check"><strong>Check before moving on:</strong> Each idler spins freely with no wobble.</li>
 </ul>
-<h3>Step 17: Carriage bodies</h3>
+<p class="stepnav">6<a href="viewer.html?step=16">Watch step 16 in the 3D model</a><a href="#step-2">Step 2 →</a>6</p></section><section class="step" id="step-17" aria-labelledby="h-17"><h3 id="h-17"><span class="num" aria-hidden="true">17</span><span><span class="mut">Step 17 of 35</span><br>Carriage bodies</span></h3><div class="figs"><figure><img src="img/step17_in.jpg" width="960" height="600" loading="lazy" alt="Step 17, Carriage bodies: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step17.jpg" width="960" height="600" loading="lazy" alt="Step 17, Carriage bodies: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Press the 8 mm fret pin into each carriage.</li>
 <li>Screw each carriage to its block with four M3 x 6 countersunk screws.</li>
 <li>The block's threads are only 3.5 mm deep, so do not use longer screws.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Carriage, 4 x Fret pin</li>
-<li>Fasteners: 16 x M3 x 6 flat</li>
-<li>Tools: 2 mm hex key, vice or clamp for the pin</li>
-<li><strong>Check before moving on:</strong> Each carriage still slides the full rail at a light push.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Carriage, 4 x Fret pin</li>
+<li><strong>Fasteners:</strong> 16 x M3 x 6 flat</li>
+<li><strong>Tools:</strong> 2 mm hex key, vice or clamp for the pin</li>
+<li class="check"><strong>Check before moving on:</strong> Each carriage still slides the full rail at a light push.</li>
 </ul>
-<h3>Step 18: Clamp levers</h3>
+<p class="stepnav">7<a href="viewer.html?step=17">Watch step 17 in the 3D model</a><a href="#step-2">Step 2 →</a>7</p></section><section class="step" id="step-18" aria-labelledby="h-18"><h3 id="h-18"><span class="num" aria-hidden="true">18</span><span><span class="mut">Step 18 of 35</span><br>Clamp levers</span></h3><div class="figs"><figure><img src="img/step18_in.jpg" width="960" height="600" loading="lazy" alt="Step 18, Clamp levers: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step18.jpg" width="960" height="600" loading="lazy" alt="Step 18, Clamp levers: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench, build each lever: roller and two nylon spacers on the 3 x 24 axle, the 2 x 24 spring pin across the posts.</li>
 <li>Lower it onto the carriage and push the 3 x 36 hinge pin through from the side.</li>
 <li>Hook two springs from the M2 screws in the carriage deck up to the spring pin.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Clamp lever, 4 x Clamp roller, 4 x Roller axle, 4 x Spring pin, 4 x Lever pivot, 8 x Clamp spring</li>
-<li>Fasteners: 8 x M2 x 8 SHCS</li>
-<li>Tools: 1.5 mm hex key, small pliers</li>
-<li><strong>Check before moving on:</strong> Each lever lifts about 3 mm against its springs and snaps back.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Clamp lever, 4 x Clamp roller, 4 x Roller axle, 4 x Spring pin, 4 x Lever pivot, 8 x Clamp spring</li>
+<li><strong>Fasteners:</strong> 8 x M2 x 8 SHCS</li>
+<li><strong>Tools:</strong> 1.5 mm hex key, small pliers</li>
+<li class="check"><strong>Check before moving on:</strong> Each lever lifts about 3 mm against its springs and snaps back.</li>
 </ul>
-<h3>Step 19: Belts</h3>
+<p class="stepnav">8<a href="viewer.html?step=18">Watch step 18 in the 3D model</a><a href="#step-2">Step 2 →</a>8</p></section><section class="step" id="step-19" aria-labelledby="h-19"><h3 id="h-19"><span class="num" aria-hidden="true">19</span><span><span class="mut">Step 19 of 35</span><br>Belts</span></h3><div class="figs"><figure><img src="img/step19_in.jpg" width="960" height="600" loading="lazy" alt="Step 19, Belts: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step19.jpg" width="960" height="600" loading="lazy" alt="Step 19, Belts: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Cut 1.6 m of belt per string.</li>
 <li>Press one end sideways into the carriage's toothed slot, thread it round the drive pulley, back under the carriage and round the idler, pull it snug and press the other end in.</li>
 <li>Slide the idler post away until the belt twangs at a low note when plucked mid-span, then tighten the post.</li>
 <li>Push each carriage by hand to both ends to check nothing rubs.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Belt</li>
-<li>Tools: Side cutters, 3 mm hex key</li>
-<li><strong>Check before moving on:</strong> Each carriage moves end to end by hand with no tight spot and the belt does not rub a flange.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Belt</li>
+<li><strong>Tools:</strong> Side cutters, 3 mm hex key</li>
+<li class="check"><strong>Check before moving on:</strong> Each carriage moves end to end by hand with no tight spot and the belt does not rub a flange.</li>
 </ul>
-<h3>Step 20: Carriage motor and switch cables</h3>
+<p class="stepnav">9<a href="viewer.html?step=19">Watch step 19 in the 3D model</a><a href="#step-2">Step 2 →</a>9</p></section><section class="step" id="step-20" aria-labelledby="h-20"><h3 id="h-20"><span class="num" aria-hidden="true">20</span><span><span class="mut">Step 20 of 35</span><br>Carriage motor and switch cables</span></h3><div class="figs"><figure><img src="img/step20_in.jpg" width="960" height="600" loading="lazy" alt="Step 20, Carriage motor and switch cables: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step20.jpg" width="960" height="600" loading="lazy" alt="Step 20, Carriage motor and switch cables: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Run these now, while the beam is still open.</li>
 <li>Head end: the motor leads of the A and G carriages and the four switch leads fitted earlier go over the edge of the beam, down, over the duct wall and along the duct to their terminals.</li>
@@ -797,20 +800,19 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Find each coil pair with a meter (about 1.4 ohm) before connecting, because wire colours vary.</li>
 <li>Land every wire at its screw terminal from the rear of the baseboard, with the mains unplugged: ferrules at the Pico terminals, bare twisted strands at the driver terminals.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Carriage motor lead, 4 x Homing switch cable</li>
-<li>Tools: Wire strippers, ferrule crimper, small screwdriver, multimeter, labels</li>
-<li><strong>Check before moving on:</strong> With power on, each carriage motor jogs both ways and each switch shows on the Pico when pressed. No cable can reach a belt.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Carriage motor lead, 4 x Homing switch cable</li>
+<li><strong>Tools:</strong> Wire strippers, ferrule crimper, small screwdriver, multimeter, labels</li>
+<li class="check"><strong>Check before moving on:</strong> With power on, each carriage motor jogs both ways and each switch shows on the Pico when pressed. No cable can reach a belt.</li>
 </ul>
 <p>Connections made in this step:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 7, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Cable</th>
-<th>From</th>
-<th>To</th>
-<th>Type</th>
-<th>Cut length</th>
+<th scope="col">Cable</th>
+<th scope="col">From</th>
+<th scope="col">To</th>
+<th scope="col">Type</th>
+<th scope="col">Cut length</th>
 </tr>
 </thead>
 <tbody>
@@ -872,8 +874,8 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<h2>Stage: Pickups and gantry</h2>
-<h3>Step 21: Pickups</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>0<a href="viewer.html?step=20">Watch step 20 in the 3D model</a><a href="#step-3">Step 3 →</a>0</p></section><h2 id="stage-5">Stage 5: Pickups and gantry</h2>
+<section class="step" id="step-21" aria-labelledby="h-21"><h3 id="h-21"><span class="num" aria-hidden="true">21</span><span><span class="mut">Step 21 of 35</span><br>Pickups</span></h3><div class="figs"><figure><img src="img/step21_in.jpg" width="960" height="600" loading="lazy" alt="Step 21, Pickups: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step21.jpg" width="960" height="600" loading="lazy" alt="Step 21, Pickups: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench, solder a three-core shielded lead to each capsule's supply, ground and output pins (pin order from Cycfi's sheet), sleeve the joints and label the lead.</li>
 <li>At the free end of each lead, solder a 10 kilohm resistor in line with the signal core and sleeve it.</li>
@@ -881,32 +883,30 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Bolt each pickup post to its slot 50 mm from the bridge with one M5 x 16 down its centre, wire slot toward the nut.</li>
 <li>Press a capsule into the pocket on top with its lead in the slot.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pickup post, 4 x Pickup</li>
-<li>Fasteners: 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
-<li>Tools: Soldering iron, heat-shrink, 4 mm hex key, long</li>
-<li><strong>Check before moving on:</strong> Each capsule's top is 3 to 4 mm below where its string will run (60 mm above the beam).</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pickup post, 4 x Pickup</li>
+<li><strong>Fasteners:</strong> 4 x M5 drop-in T-nut, 8 mm slot (40 series), 4 x M5 x 16 SHCS</li>
+<li><strong>Tools:</strong> Soldering iron, heat-shrink, 4 mm hex key, long</li>
+<li class="check"><strong>Check before moving on:</strong> Each capsule's top is 3 to 4 mm below where its string will run (60 mm above the beam).</li>
 </ul>
-<h3>Step 22: Pickup leads</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>1<a href="viewer.html?step=21">Watch step 21 in the 3D model</a><a href="#step-3">Step 3 →</a>1</p></section><section class="step" id="step-22" aria-labelledby="h-22"><h3 id="h-22"><span class="num" aria-hidden="true">22</span><span><span class="mut">Step 22 of 35</span><br>Pickup leads</span></h3><div class="figs"><figure><img src="img/step22_in.jpg" width="960" height="600" loading="lazy" alt="Step 22, Pickup leads: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step22.jpg" width="960" height="600" loading="lazy" alt="Step 22, Pickup leads: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Lay each lead down its post and along the top of the beam toward the rear edge, clear of the string lines, and tape it down.</li>
 <li>Take the four leads over the edge together about 835 mm from the nut, down into the duct and along to the jack.</li>
 <li>Do not connect them yet.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pickup lead</li>
-<li>Tools: Tape</li>
-<li><strong>Check before moving on:</strong> No lead crosses a string line or a carriage's path.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pickup lead</li>
+<li><strong>Tools:</strong> Tape</li>
+<li class="check"><strong>Check before moving on:</strong> No lead crosses a string line or a carriage's path.</li>
 </ul>
 <p>Connections made in this step:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 8, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Cable</th>
-<th>From</th>
-<th>To</th>
-<th>Type</th>
-<th>Cut length</th>
+<th scope="col">Cable</th>
+<th scope="col">From</th>
+<th scope="col">To</th>
+<th scope="col">Type</th>
+<th scope="col">Cut length</th>
 </tr>
 </thead>
 <tbody>
@@ -940,31 +940,29 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<h3>Step 23: Rear side rail</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>2<a href="viewer.html?step=22">Watch step 22 in the 3D model</a><a href="#step-3">Step 3 →</a>2</p></section><section class="step" id="step-23" aria-labelledby="h-23"><h3 id="h-23"><span class="num" aria-hidden="true">23</span><span><span class="mut">Step 23 of 35</span><br>Rear side rail</span></h3><div class="figs"><figure><img src="img/step23_in.jpg" width="960" height="600" loading="lazy" alt="Step 23, Rear side rail: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step23.jpg" width="960" height="600" loading="lazy" alt="Step 23, Rear side rail: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>First slide two M4 T-nuts into the top slot of the rail and park them between the two bolt holes: once the rail is bolted down, the bolts close that stretch of slot from both ends, and the first pivot block needs those nuts.</li>
 <li>Lower the rear rail onto its two posts and fix it with an M5 x 35 down into the post nearer the bridge; the other post is bolted together with the damper bar in the next step.</li>
 <li>The far-end motor leads and the pickup leads now hang over the beam edge under the rail; gather each bundle with a cable tie.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Gantry side rail, rear, 3 x Cable ties and wiring sundries</li>
-<li>Fasteners: 1 x M5 x 35 BHCS</li>
-<li>Tools: 3 mm hex key</li>
-<li><strong>Check before moving on:</strong> The rail is level and parallel to the beam.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Gantry side rail, rear, 3 x Cable ties and wiring sundries</li>
+<li><strong>Fasteners:</strong> 1 x M5 x 35 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key</li>
+<li class="check"><strong>Check before moving on:</strong> The rail is level and parallel to the beam.</li>
 </ul>
-<h3>Step 24: Damper bar</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>3<a href="viewer.html?step=23">Watch step 23 in the 3D model</a><a href="#step-3">Step 3 →</a>3</p></section><section class="step" id="step-24" aria-labelledby="h-24"><h3 id="h-24"><span class="num" aria-hidden="true">24</span><span><span class="mut">Step 24 of 35</span><br>Damper bar</span></h3><div class="figs"><figure><img src="img/step24_in.jpg" width="960" height="600" loading="lazy" alt="Step 24, Damper bar: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step24.jpg" width="960" height="600" loading="lazy" alt="Step 24, Damper bar: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench: screw each solenoid to a printed mount with two M3 x 6, stick a felt dot on each plunger cap, and join a two-core lead to each solenoid's two wires with soldered, sleeved joints; label each lead.</li>
 <li>Slide four M4 T-nuts into one slot of the damper bar and fix each mount to its T-nut with an M4 x 10, 38.1 mm apart, in the middle of its slot for now.</li>
 <li>Lay the bar across, solenoids toward the bridge, with its rear end on the rear rail over the post, and fix it with an M5 x 50 down through bar and rail into the post.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Damper solenoid, 4 x Damper mount, 4 x Damper plunger, 4 x Damper pad, 1 x Damper bar</li>
-<li>Fasteners: 8 x M3 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 1 x M5 x 50 BHCS</li>
-<li>Tools: Soldering iron, heat-shrink, 2.5 and 3 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Each plunger moves freely by finger and springs back.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Damper solenoid, 4 x Damper mount, 4 x Damper plunger, 4 x Damper pad, 1 x Damper bar</li>
+<li><strong>Fasteners:</strong> 8 x M3 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 1 x M5 x 50 BHCS</li>
+<li><strong>Tools:</strong> Soldering iron, heat-shrink, 2.5 and 3 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Each plunger moves freely by finger and springs back.</li>
 </ul>
-<h3>Step 25: Servo bars</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>4<a href="viewer.html?step=24">Watch step 24 in the 3D model</a><a href="#step-3">Step 3 →</a>4</p></section><section class="step" id="step-25" aria-labelledby="h-25"><h3 id="h-25"><span class="num" aria-hidden="true">25</span><span><span class="mut">Step 25 of 35</span><br>Servo bars</span></h3><div class="figs"><figure><img src="img/step25_in.jpg" width="960" height="600" loading="lazy" alt="Step 25, Servo bars: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step25.jpg" width="960" height="600" loading="lazy" alt="Step 25, Servo bars: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench: slide two M4 T-nuts into the top slot of each servo bar and screw a servo bracket to each with an M4 x 10.</li>
 <li>Fit each servo with its own two screws and press a cam onto the spline, low side up.</li>
@@ -972,26 +970,24 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Plug an extension lead onto each servo, tape the joint and label the lead.</li>
 <li>Lower each bar between the posts and fix it to the rear rail with one M5 x 35 through the rail into its tapped end, brackets on top.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Servo bracket, 4 x Lift servo, 4 x Lift cam, 2 x Servo bar</li>
-<li>Fasteners: 8 x M2 x 8 SHCS, 4 x M2.5 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 2 x M5 x 35 BHCS</li>
-<li>Tools: 1.5, 2, 2.5 and 3 mm hex keys, small cross-head screwdriver</li>
-<li><strong>Check before moving on:</strong> Each cam turns clear of its neighbours.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Servo bracket, 4 x Lift servo, 4 x Lift cam, 2 x Servo bar</li>
+<li><strong>Fasteners:</strong> 8 x M2 x 8 SHCS, 4 x M2.5 x 6 SHCS, 4 x M4 T-nut for 2020 profile, 6 mm slot, 4 x M4 x 10 BHCS, 2 x M5 x 35 BHCS</li>
+<li><strong>Tools:</strong> 1.5, 2, 2.5 and 3 mm hex keys, small cross-head screwdriver</li>
+<li class="check"><strong>Check before moving on:</strong> Each cam turns clear of its neighbours.</li>
 </ul>
-<h3>Step 26: Front side rail</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>5<a href="viewer.html?step=25">Watch step 25 in the 3D model</a><a href="#step-3">Step 3 →</a>5</p></section><section class="step" id="step-26" aria-labelledby="h-26"><h3 id="h-26"><span class="num" aria-hidden="true">26</span><span><span class="mut">Step 26 of 35</span><br>Front side rail</span></h3><div class="figs"><figure><img src="img/step26_in.jpg" width="960" height="600" loading="lazy" alt="Step 26, Front side rail: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step26.jpg" width="960" height="600" loading="lazy" alt="Step 26, Front side rail: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>As with the rear rail, first slide two M4 T-nuts into the top slot and park them between the two bolt holes.</li>
 <li>Slide the front rail in from the front, along the tops of its two posts and under the free end of the damper bar, up against the ends of the two servo bars.</li>
 <li>Fix it with an M5 x 35 down into the post nearer the bridge, an M5 x 50 down through the damper bar and rail into the other post, and one M5 x 35 through the rail into each servo bar.</li>
 <li>Check the frame is square before the final tightening.</li>
 </ol>
-<ul>
-<li>Parts: 1 x Gantry side rail, front</li>
-<li>Fasteners: 3 x M5 x 35 BHCS, 1 x M5 x 50 BHCS</li>
-<li>Tools: 3 mm hex key, square</li>
-<li><strong>Check before moving on:</strong> The two diagonals of the frame, measured rail end to rail end, agree within 1 mm.</li>
+<ul class="meta"><li><strong>Parts:</strong> 1 x Gantry side rail, front</li>
+<li><strong>Fasteners:</strong> 3 x M5 x 35 BHCS, 1 x M5 x 50 BHCS</li>
+<li><strong>Tools:</strong> 3 mm hex key, square</li>
+<li class="check"><strong>Check before moving on:</strong> The two diagonals of the frame, measured rail end to rail end, agree within 1 mm.</li>
 </ul>
-<h3>Step 27: Pivot blocks</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>6<a href="viewer.html?step=26">Watch step 26 in the 3D model</a><a href="#step-3">Step 3 →</a>6</p></section><section class="step" id="step-27" aria-labelledby="h-27"><h3 id="h-27"><span class="num" aria-hidden="true">27</span><span><span class="mut">Step 27 of 35</span><br>Pivot blocks</span></h3><div class="figs"><figure><img src="img/step27_in.jpg" width="960" height="600" loading="lazy" alt="Step 27, Pivot blocks: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step27.jpg" width="960" height="600" loading="lazy" alt="Step 27, Pivot blocks: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>The T-nuts for the first pair of blocks are already in the top slots of the rails, between the bolts.</li>
 <li>Slide two more into each rail from the bridge end for the second pair.</li>
@@ -999,32 +995,30 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Measured along the rail from the bridge rod, the hole centres must be 260 mm toward the nut for the first pair of blocks and 22 mm past the bridge for the second pair, the same on both rails.</li>
 <li>They are tightened for good once the pivot rods are through.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pivot block</li>
-<li>Fasteners: 8 x M4 T-nut for 2020 profile, 6 mm slot, 8 x M4 x 10 BHCS</li>
-<li>Tools: 2.5 mm hex key, steel rule</li>
-<li><strong>Check before moving on:</strong> A pivot rod slides through each pair of blocks by hand.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pivot block</li>
+<li><strong>Fasteners:</strong> 8 x M4 T-nut for 2020 profile, 6 mm slot, 8 x M4 x 10 BHCS</li>
+<li><strong>Tools:</strong> 2.5 mm hex key, steel rule</li>
+<li class="check"><strong>Check before moving on:</strong> A pivot rod slides through each pair of blocks by hand.</li>
 </ul>
-<h3>Step 28: Servo and damper cables</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>7<a href="viewer.html?step=27">Watch step 27 in the 3D model</a><a href="#step-3">Step 3 →</a>7</p></section><section class="step" id="step-28" aria-labelledby="h-28"><h3 id="h-28"><span class="num" aria-hidden="true">28</span><span><span class="mut">Step 28 of 35</span><br>Servo and damper cables</span></h3><div class="figs"><figure><img src="img/step28_in.jpg" width="960" height="600" loading="lazy" alt="Step 28, Servo and damper cables: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step28.jpg" width="960" height="600" loading="lazy" alt="Step 28, Servo and damper cables: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Run each servo lead and damper lead along its bar to the rear rail, down inside the frame to the beam edge, out under the rail and along the duct.</li>
 <li>Tie each to its bar.</li>
 <li>Land them from the rear of the baseboard: servo signal wires to the Pico, their red and brown wires to the two lever connectors, damper pairs to the solenoid driver.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Servo lead, 4 x Damper cable</li>
-<li>Tools: Wire strippers, small screwdriver</li>
-<li><strong>Check before moving on:</strong> With power on, each servo moves to its centre and each solenoid clicks.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Servo lead, 4 x Damper cable</li>
+<li><strong>Tools:</strong> Wire strippers, small screwdriver</li>
+<li class="check"><strong>Check before moving on:</strong> With power on, each servo moves to its centre and each solenoid clicks.</li>
 </ul>
 <p>Connections made in this step:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 9, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Cable</th>
-<th>From</th>
-<th>To</th>
-<th>Type</th>
-<th>Cut length</th>
+<th scope="col">Cable</th>
+<th scope="col">From</th>
+<th scope="col">To</th>
+<th scope="col">Type</th>
+<th scope="col">Cut length</th>
 </tr>
 </thead>
 <tbody>
@@ -1086,55 +1080,51 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<h2>Stage: Pickers</h2>
-<h3>Step 29: Picker units: arms and motors</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>8<a href="viewer.html?step=28">Watch step 28 in the 3D model</a><a href="#step-3">Step 3 →</a>8</p></section><h2 id="stage-6">Stage 6: Pickers</h2>
+<section class="step" id="step-29" aria-labelledby="h-29"><h3 id="h-29"><span class="num" aria-hidden="true">29</span><span><span class="mut">Step 29 of 35</span><br>Picker units: arms and motors</span></h3><div class="figs"><figure><img src="img/step29_in.jpg" width="960" height="600" loading="lazy" alt="Step 29, Picker units: arms and motors: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step29.jpg" width="960" height="600" loading="lazy" alt="Step 29, Picker units: arms and motors: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>On the bench, not in the gantry: there is no room to do this once the arm is over its servo.</li>
 <li>Screw each pick motor to its arm with four M3 x 10, cable exit toward the pivot.</li>
 <li>Label each lead.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pick arm, 4 x Pick motor</li>
-<li>Fasteners: 16 x M3 x 10 SHCS</li>
-<li>Tools: 2.5 mm hex key</li>
-<li><strong>Check before moving on:</strong> Each motor turns freely by hand and its lead leaves toward the pivot.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pick arm, 4 x Pick motor</li>
+<li><strong>Fasteners:</strong> 16 x M3 x 10 SHCS</li>
+<li><strong>Tools:</strong> 2.5 mm hex key</li>
+<li class="check"><strong>Check before moving on:</strong> Each motor turns freely by hand and its lead leaves toward the pivot.</li>
 </ul>
-<h3>Step 30: Picker units: wheels</h3>
+<p class="stepnav"><a href="#step-1">← Step 1</a>9<a href="viewer.html?step=29">Watch step 29 in the 3D model</a><a href="#step-3">Step 3 →</a>9</p></section><section class="step" id="step-30" aria-labelledby="h-30"><h3 id="h-30"><span class="num" aria-hidden="true">30</span><span><span class="mut">Step 30 of 35</span><br>Picker units: wheels</span></h3><div class="figs"><figure><img src="img/step30_in.jpg" width="960" height="600" loading="lazy" alt="Step 30, Picker units: wheels: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step30.jpg" width="960" height="600" loading="lazy" alt="Step 30, Picker units: wheels: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Still on the bench.</li>
 <li>The picks were drilled in Preparation.</li>
 <li>Slide four picks into each wheel and clamp each with an M3 x 12.</li>
 <li>Screw the wheel to its hub with four M3 x 30, then push the hub onto the motor shaft and tighten the set screw on the flat.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pick wheel body, 16 x Guitar picks, 4 x Shaft hub</li>
-<li>Fasteners: 16 x M3 x 12 SHCS, 16 x M3 x 30 SHCS, 4 x M3 x 4 set</li>
-<li>Tools: 1.5 and 2.5 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Every pick is clamped tight and the wheel runs true when spun.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pick wheel body, 16 x Guitar picks, 4 x Shaft hub</li>
+<li><strong>Fasteners:</strong> 16 x M3 x 12 SHCS, 16 x M3 x 30 SHCS, 4 x M3 x 4 set</li>
+<li><strong>Tools:</strong> 1.5 and 2.5 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Every pick is clamped tight and the wheel runs true when spun.</li>
 </ul>
-<h3>Step 31: Lower the pickers in</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a>0<a href="viewer.html?step=30">Watch step 30 in the 3D model</a><a href="#step-4">Step 4 →</a>0</p></section><section class="step" id="step-31" aria-labelledby="h-31"><h3 id="h-31"><span class="num" aria-hidden="true">31</span><span><span class="mut">Step 31 of 35</span><br>Lower the pickers in</span></h3><div class="figs"><figure><img src="img/step31_in.jpg" width="960" height="600" loading="lazy" alt="Step 31, Lower the pickers in: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step31.jpg" width="960" height="600" loading="lazy" alt="Step 31, Lower the pickers in: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Lower each finished picker unit into the gantry from above, motor first, until its pivot boss lines up with the pivot rod holes and the arm rests on its cam.</li>
 <li>Turn each wheel an eighth of a turn so no pick points straight down.</li>
 </ol>
-<ul>
-<li>Tools: None</li>
-<li><strong>Check before moving on:</strong> No pick touches anything and each arm rests on its cam.</li>
+<ul class="meta"><li><strong>Tools:</strong> None</li>
+<li class="check"><strong>Check before moving on:</strong> No pick touches anything and each arm rests on its cam.</li>
 </ul>
-<h3>Step 32: Pivot rods</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a>1<a href="viewer.html?step=31">Watch step 31 in the 3D model</a><a href="#step-4">Step 4 →</a>1</p></section><section class="step" id="step-32" aria-labelledby="h-32"><h3 id="h-32"><span class="num" aria-hidden="true">32</span><span><span class="mut">Step 32 of 35</span><br>Pivot rods</span></h3><div class="figs"><figure><img src="img/step32_in.jpg" width="960" height="600" loading="lazy" alt="Step 32, Pivot rods: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step32.jpg" width="960" height="600" loading="lazy" alt="Step 32, Pivot rods: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Drop the printed spacers in between the arms and the pivot blocks, lined up with the holes.</li>
 <li>Push each pivot rod in through one block, through the spacers and arms in turn, and out through the other block.</li>
 <li>Lock with a collar at each end, then tighten the blocks.</li>
 <li>Every arm must lift freely and drop back onto its cam.</li>
 </ol>
-<ul>
-<li>Parts: 6 x Arm spacer, 2 x Pivot rod, 4 x Shaft collar</li>
-<li>Fasteners: 4 x M4 x 4 set</li>
-<li>Tools: 2 and 2.5 mm hex keys</li>
-<li><strong>Check before moving on:</strong> Each arm lifts freely and drops back onto its cam under its own weight.</li>
+<ul class="meta"><li><strong>Parts:</strong> 6 x Arm spacer, 2 x Pivot rod, 4 x Shaft collar</li>
+<li><strong>Fasteners:</strong> 4 x M4 x 4 set</li>
+<li><strong>Tools:</strong> 2 and 2.5 mm hex keys</li>
+<li class="check"><strong>Check before moving on:</strong> Each arm lifts freely and drops back onto its cam under its own weight.</li>
 </ul>
-<h3>Step 33: Pick motor cables</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a>2<a href="viewer.html?step=32">Watch step 32 in the 3D model</a><a href="#step-4">Step 4 →</a>2</p></section><section class="step" id="step-33" aria-labelledby="h-33"><h3 id="h-33"><span class="num" aria-hidden="true">33</span><span><span class="mut">Step 33 of 35</span><br>Pick motor cables</span></h3><div class="figs"><figure><img src="img/step33_in.jpg" width="960" height="600" loading="lazy" alt="Step 33, Pick motor cables: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step33.jpg" width="960" height="600" loading="lazy" alt="Step 33, Pick motor cables: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Run each pick motor lead along its arm toward the pivot and tie it there with a loop of slack so the arm can lift.</li>
 <li>Then down inside the frame to the beam edge, out under the rear rail and along the duct to its driver.</li>
@@ -1142,20 +1132,19 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Finish the pickup leads by the jack, with no soldering: the four red cores into the supply connector, the four shields into the ground connector, and the four resistor ends into the signal connector.</li>
 <li>Fit the duct lid.</li>
 </ol>
-<ul>
-<li>Parts: 4 x Pick motor lead</li>
-<li>Tools: Wire strippers, small screwdriver, multimeter</li>
-<li><strong>Check before moving on:</strong> With power on, each pick motor steps a quarter turn at a time. Lifting an arm by hand does not pull its lead tight.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x Pick motor lead</li>
+<li><strong>Tools:</strong> Wire strippers, small screwdriver, multimeter</li>
+<li class="check"><strong>Check before moving on:</strong> With power on, each pick motor steps a quarter turn at a time. Lifting an arm by hand does not pull its lead tight.</li>
 </ul>
 <p>Connections made in this step:</p>
-<div class="tw"><table>
+<div class="tw" role="region" aria-label="Table 10, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
 <tr>
-<th>Cable</th>
-<th>From</th>
-<th>To</th>
-<th>Type</th>
-<th>Cut length</th>
+<th scope="col">Cable</th>
+<th scope="col">From</th>
+<th scope="col">To</th>
+<th scope="col">Type</th>
+<th scope="col">Cut length</th>
 </tr>
 </thead>
 <tbody>
@@ -1189,20 +1178,19 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 </tr>
 </tbody>
 </table></div>
-<h2>Stage: Strings and setup</h2>
-<h3>Step 34: Strings</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a>3<a href="viewer.html?step=33">Watch step 33 in the 3D model</a><a href="#step-4">Step 4 →</a>3</p></section><h2 id="stage-7">Stage 7: Strings and setup</h2>
+<section class="step" id="step-34" aria-labelledby="h-34"><h3 id="h-34"><span class="num" aria-hidden="true">34</span><span><span class="mut">Step 34 of 35</span><br>Strings</span></h3><div class="figs"><figure><img src="img/step34_in.jpg" width="960" height="600" loading="lazy" alt="Step 34, Strings: the parts added in this step, drawn in blue, on their way into place."><figcaption><span class="key" aria-hidden="true"></span> Blue: what this step adds</figcaption></figure><figure><img src="img/step34.jpg" width="960" height="600" loading="lazy" alt="Step 34, Strings: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>Park every carriage at the nut, where the ramps hold its clamp open about 3 mm.</li>
 <li>Check no pick points down.</li>
 <li>Feed the plain end of each string through its hole in the anchor profile from behind, so the ball end seats in the rear slot, over the bridge rod, past the pick wheel and over the pickup, under its damper, between the roller and the fret pin of its carriage, over the nut rod and onto its tuner.</li>
 <li>Tune E1 A1 D2 G2.</li>
 </ol>
-<ul>
-<li>Parts: 4 x String</li>
-<li>Tools: Tuner, side cutters</li>
-<li><strong>Check before moving on:</strong> Each string sits in its roller groove and passes under its damper without touching it.</li>
+<ul class="meta"><li><strong>Parts:</strong> 4 x String</li>
+<li><strong>Tools:</strong> Tuner, side cutters</li>
+<li class="check"><strong>Check before moving on:</strong> Each string sits in its roller groove and passes under its damper without touching it.</li>
 </ul>
-<h3>Step 35: Set-up</h3>
+<p class="stepnav"><a href="#step-2">← Step 2</a>4<a href="viewer.html?step=34">Watch step 34 in the 3D model</a><a href="#step-4">Step 4 →</a>4</p></section><section class="step" id="step-35" aria-labelledby="h-35"><h3 id="h-35"><span class="num" aria-hidden="true">35</span><span><span class="mut">Step 35 of 35</span><br>Set-up</span></h3><div class="figs"><figure><img src="img/step35.jpg" width="960" height="600" loading="lazy" alt="Step 35, Set-up: the build as it should look when this step is finished."><figcaption>When the step is finished</figcaption></figure></div>
 <ol>
 <li>With power off, check every carriage slides freely end to end.</li>
 <li>Power on and enable the drivers.</li>
@@ -1212,7 +1200,6 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}fo
 <li>Pluck each string at fret 12 and move the bridge bar if the octave is not true.</li>
 <li>Plug the jack into an amplifier and pluck each string: all four should sound at about the same level, with no loud hum when the motors are energised.</li>
 </ol>
-<ul>
-<li>Tools: Tuner, feeler gauge or 1 mm shim, laptop on the Pi</li>
-<li><strong>Check before moving on:</strong> Every string plays a clean note at frets 1, 12 and 17.</li>
-</ul><footer>Robot bass design study. Documents are generated from the same model as the 3D view.</footer></main></body></html>
+<ul class="meta"><li><strong>Tools:</strong> Tuner, feeler gauge or 1 mm shim, laptop on the Pi</li>
+<li class="check"><strong>Check before moving on:</strong> Every string plays a clean note at frets 1, 12 and 17.</li>
+</ul><p class="stepnav"><a href="#step-2">← Step 2</a>5<a href="viewer.html?step=35">Watch step 35 in the 3D model</a><a href="#step-4">Step 4 →</a>5</p></section><footer>Robot bass design study. The documents and pictures come from the same model as the 3D view.</footer></main></body></html>
