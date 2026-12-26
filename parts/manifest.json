@@ -1,0 +1,181 @@
+{
+ "tie_plate": [
+  {
+   "file": "tie_plate",
+   "label": "",
+   "qty": 3
+  }
+ ],
+ "foot": [
+  {
+   "file": "foot",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "driver_tray": [
+  {
+   "file": "driver_tray__for-2-drivers",
+   "label": "for 2 drivers",
+   "qty": 1
+  },
+  {
+   "file": "driver_tray__for-6-drivers",
+   "label": "for 6 drivers",
+   "qty": 1
+  }
+ ],
+ "controller_tray": [
+  {
+   "file": "controller_tray",
+   "label": "",
+   "qty": 1
+  }
+ ],
+ "jack_bracket": [
+  {
+   "file": "jack_bracket",
+   "label": "",
+   "qty": 1
+  }
+ ],
+ "psu_clamp": [
+  {
+   "file": "psu_clamp",
+   "label": "",
+   "qty": 2
+  }
+ ],
+ "nut_block": [
+  {
+   "file": "nut_block__left-hand",
+   "label": "left-hand",
+   "qty": 2
+  },
+  {
+   "file": "nut_block__right-hand",
+   "label": "right-hand",
+   "qty": 2
+  }
+ ],
+ "bridge_bar": [
+  {
+   "file": "bridge_bar",
+   "label": "",
+   "qty": 1
+  }
+ ],
+ "headstock_riser": [
+  {
+   "file": "headstock_riser",
+   "label": "",
+   "qty": 1
+  }
+ ],
+ "tuner_bar": [
+  {
+   "file": "tuner_bar",
+   "label": "",
+   "qty": 1
+  }
+ ],
+ "drive_plate": [
+  {
+   "file": "drive_plate",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "idler_post": [
+  {
+   "file": "idler_post",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "carriage": [
+  {
+   "file": "carriage__left-hand",
+   "label": "left-hand",
+   "qty": 2
+  },
+  {
+   "file": "carriage__right-hand",
+   "label": "right-hand",
+   "qty": 2
+  }
+ ],
+ "clamp_lever": [
+  {
+   "file": "clamp_lever",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "pickup_mount": [
+  {
+   "file": "pickup_mount",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "damper_mount": [
+  {
+   "file": "damper_mount",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "servo_mount": [
+  {
+   "file": "servo_mount",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "lift_cam": [
+  {
+   "file": "lift_cam",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "pivot_block": [
+  {
+   "file": "pivot_block",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "pick_arm": [
+  {
+   "file": "pick_arm",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "pick_wheel": [
+  {
+   "file": "pick_wheel",
+   "label": "",
+   "qty": 4
+  }
+ ],
+ "arm_spacer": [
+  {
+   "file": "arm_spacer__23-6-mm-long",
+   "label": "23.6 mm long",
+   "qty": 2
+  },
+  {
+   "file": "arm_spacer__49-8-mm-long",
+   "label": "49.8 mm long",
+   "qty": 2
+  },
+  {
+   "file": "arm_spacer__61-8-mm-long",
+   "label": "61.8 mm long",
+   "qty": 2
+  }
+ ]
+}
