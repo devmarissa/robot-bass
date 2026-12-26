@@ -328,7 +328,7 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <p>The driver terminals are small: strip 5 mm, twist the strands and insert them bare, because a ferrule on 20 AWG wire may not fit.</p>
 <p>Find each coil with a meter before connecting: the two wires of one coil read about 1.4 ohm, and wire colours differ between batches.</p>
 <h2>Pickups</h2>
-<p>Each Cycfi Nu capsule has three wires: supply, ground and signal, carried on a three-core shielded lead (red = supply, shield = ground, white = signal). Three lever connectors sit by the jack. Supply: the four red cores and the feed from the 5 V regulator. Ground: the four shields, the regulator ground and the jack sleeve. Signal: the four signal cores, each through the 10 kilohm resistor soldered in line on the bench, and the wire from the jack tip. The resistors mix the four strings into one output. For separate outputs per string, fit four jacks instead and leave the resistors out. Cycfi's supply voltage range and pin order are not confirmed here. The pickups share the 5 V regulator with the servos and the Pi, so a servo stall may put noise on the signal or dip the Pi's supply: a 9 V battery for the pickups, or a second 5 V regulator for the servos, is the fallback.</p>
+<p>Each Cycfi Nu capsule has five pins: supply, three grounds and output. Two small crimp plugs fit them, and from there it is three wires: supply, ground and signal, carried on a three-core shielded lead (red = supply, shield = ground, white = signal). Three lever connectors sit by the jack. Supply: the four red cores and the feed from the 5 V regulator. Ground: the four shields, the regulator ground and the jack sleeve. Signal: the four signal cores, each through the 10 kilohm resistor soldered in line on the bench, and the wire from the jack tip. The resistors mix the four strings into one output. For separate outputs per string, fit four jacks instead and leave the resistors out. Cycfi gives the supply range as 5 to 18 V and asks for a clean, well-regulated supply. The pickups share the 5 V regulator with the servos and the Pi, so a servo stall may put noise on the signal or dip the Pi's supply: a 9 V battery for the pickups, or a second 5 V regulator for the servos, is the fallback.</p>
 <h2>Cable schedule</h2>
 <div class="tw" role="region" aria-label="Table 6, scrolls sideways on small screens" tabindex="0"><table>
 <thead>
@@ -360,14 +360,14 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Carriage motor E</td>
 <td>Driver CE: 1A, 1B, 2A, 2B</td>
 <td>motor's own 4-wire lead</td>
-<td>0.63 m</td>
+<td>0.65 m</td>
 </tr>
 <tr>
 <td>home switch E</td>
 <td>Homing switch E</td>
 <td>Pico GP20 and GND</td>
 <td>2-core 24 AWG sheathed</td>
-<td>0.66 m</td>
+<td>0.65 m</td>
 </tr>
 <tr>
 <td>pick motor E</td>
@@ -381,14 +381,14 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Lift servo E</td>
 <td>Signal to Pico GP16; red to the 5 V connector; brown to the ground connector</td>
 <td>3-core servo extension lead</td>
-<td>1.43 m</td>
+<td>1.44 m</td>
 </tr>
 <tr>
 <td>damper E</td>
 <td>Damper solenoid E</td>
 <td>Solenoid driver, output 0 and V+</td>
 <td>2-core 24 AWG sheathed</td>
-<td>1.22 m</td>
+<td>1.26 m</td>
 </tr>
 <tr>
 <td>pickup E</td>
@@ -423,14 +423,14 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Lift servo A</td>
 <td>Signal to Pico GP17; red to the 5 V connector; brown to the ground connector</td>
 <td>3-core servo extension lead</td>
-<td>1.50 m</td>
+<td>1.51 m</td>
 </tr>
 <tr>
 <td>damper A</td>
 <td>Damper solenoid A</td>
 <td>Solenoid driver, output 1 and V+</td>
 <td>2-core 24 AWG sheathed</td>
-<td>1.13 m</td>
+<td>1.17 m</td>
 </tr>
 <tr>
 <td>pickup A</td>
@@ -465,14 +465,14 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Lift servo D</td>
 <td>Signal to Pico GP18; red to the 5 V connector; brown to the ground connector</td>
 <td>3-core servo extension lead</td>
-<td>1.34 m</td>
+<td>1.35 m</td>
 </tr>
 <tr>
 <td>damper D</td>
 <td>Damper solenoid D</td>
 <td>Solenoid driver, output 2 and V+</td>
 <td>2-core 24 AWG sheathed</td>
-<td>1.05 m</td>
+<td>1.09 m</td>
 </tr>
 <tr>
 <td>pickup D</td>
@@ -486,7 +486,7 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Carriage motor G</td>
 <td>Driver CG: 1A, 1B, 2A, 2B</td>
 <td>motor's own 4-wire lead</td>
-<td>0.53 m</td>
+<td>0.55 m</td>
 </tr>
 <tr>
 <td>home switch G</td>
@@ -507,14 +507,14 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>Lift servo G</td>
 <td>Signal to Pico GP19; red to the 5 V connector; brown to the ground connector</td>
 <td>3-core servo extension lead</td>
-<td>1.41 m</td>
+<td>1.43 m</td>
 </tr>
 <tr>
 <td>damper G</td>
 <td>Damper solenoid G</td>
 <td>Solenoid driver, output 3 and V+</td>
 <td>2-core 24 AWG sheathed</td>
-<td>1.03 m</td>
+<td>1.07 m</td>
 </tr>
 <tr>
 <td>pickup G</td>
@@ -640,7 +640,7 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <td>2 drivers: STEP, DIR</td>
 <td>Pico GP0 to GP15 terminals</td>
 <td>multicore signal cable</td>
-<td>0.49 m</td>
+<td>0.48 m</td>
 </tr>
 <tr>
 <td>enable and logic supply, 2-driver tray</td>
@@ -665,7 +665,7 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 </tr>
 </tbody>
 </table></div>
-<p>Totals: 0.5 m of 20 AWG black, 0.3 m of 22 AWG black, 4.8 m of motor's own 4-wire lead, 7.9 m of 2-core 24 AWG sheathed, 5.7 m of 3-core servo extension lead, 1.8 m of 3-core shielded, 0.1 m of part of the supply, 0.6 m of 16 AWG, red and black, 4.6 m of 2-core 20 AWG sheathed, 0.9 m of 22 AWG hook-up wire, 0.1 m of STEMMA QT to socket-header lead, 0.1 m of micro-USB to micro-USB OTG cable, 15 cm, 2.7 m of multicore signal cable.</p>
+<p>Totals: 0.5 m of 20 AWG black, 0.3 m of 22 AWG black, 4.8 m of motor's own 4-wire lead, 8.0 m of 2-core 24 AWG sheathed, 5.7 m of 3-core servo extension lead, 1.8 m of 3-core shielded, 0.1 m of part of the supply, 0.6 m of 16 AWG, red and black, 4.6 m of 2-core 20 AWG sheathed, 0.9 m of 22 AWG hook-up wire, 0.1 m of STEMMA QT to socket-header lead, 0.1 m of micro-USB to micro-USB OTG cable, 15 cm, 2.7 m of multicore signal cable.</p>
 <h2>Not confirmed</h2>
 <ul>
 <li>The driver board's mounting hole diameter (2.2 mm in Adafruit's board file as summarised to me; check an M2 screw passes).</li>

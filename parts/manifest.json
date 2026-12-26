@@ -1,16 +1,23 @@
 {
- "tie_plate": [
-  {
-   "file": "tie_plate",
-   "label": "",
-   "qty": 3
-  }
- ],
  "foot": [
   {
    "file": "foot",
    "label": "",
    "qty": 4
+  }
+ ],
+ "gantry_spacer_rear": [
+  {
+   "file": "gantry_spacer_rear",
+   "label": "",
+   "qty": 2
+  }
+ ],
+ "gantry_spacer": [
+  {
+   "file": "gantry_spacer",
+   "label": "",
+   "qty": 2
   }
  ],
  "driver_tray": [
@@ -116,14 +123,14 @@
   {
    "file": "pickup_mount",
    "label": "",
-   "qty": 4
+   "qty": 1
   }
  ],
  "damper_mount": [
   {
    "file": "damper_mount",
    "label": "",
-   "qty": 4
+   "qty": 1
   }
  ],
  "servo_mount": [
