@@ -12,7 +12,7 @@ h1{font-size:34px;line-height:1.2;margin:18px 0 8px;text-wrap:balance}h2{font-si
 a{color:var(--acc);text-underline-offset:3px}p,li,dd{max-width:70ch}li{margin:4px 0}.lead{font-size:20px;line-height:1.5}.mut{color:var(--mut);font-size:15px}
 code{font:14px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:15px;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{font-variant-numeric:tabular-nums}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{font-variant-numeric:tabular-nums}td:last-child:has(a[target]){min-width:190px}
 .warn{background:var(--warn);border:1px solid var(--warnl);border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}.warn p{margin:0;max-width:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0;padding:0;list-style:none}.cards li{margin:0;max-width:none}
 .card{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);text-decoration:none}
@@ -36,7 +36,7 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;ba
 footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:560px){body{font-size:16px}h1{font-size:28px}.step{padding:4px 14px 14px}}
 @media print{header.site,.skip,.stepnav,.toc,.stage3d .over{display:none}.step{break-inside:avoid;border:0;padding:0}body{font-size:11pt}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><nav aria-label="Site"><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html" aria-current=page>Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></nav></header><main id="main"><div class="warn" role="note"><p><strong>Design study: nothing here has been built or tested.</strong> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</p></div><h1>Parts list</h1>
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><nav aria-label="Site"><a href="index.html">Overview</a><a href="viewer.html">3D model</a><a href="assembly.html">Assembly guide</a><a href="parts.html" aria-current=page>Parts list</a><a href="wiring.html">Wiring</a><a href="dynamics.html">Stress checks</a><a href="files.html">CAD files</a></nav></header><main id="main"><div class="warn" role="note"><p><strong>Design study: nothing here has been built or tested.</strong> Prices are estimates read from listings. Several dimensions are not confirmed, including the inside of the beam's T-slot, and none of the control software exists yet. Check every dimension against the real part before cutting, printing or buying.</p></div><h1>Parts list</h1><p class="mut">Click a part name to see it in the 3D model. Links marked "search" open a shop search for that exact description, not a chosen listing: check the size and specification against this list before buying. Links marked "product page" go to the maker's own page for that part. Prices in this list were not read from these links.</p>
 <p>Quantities are counted from the 3D model.</p>
 <p>Confidence: <strong>A</strong> dimensions read from the maker's drawing or page, <strong>B</strong> from a distributor listing or search result, <strong>C</strong> not confirmed (part or dimension still open).</p>
 <h2>Buy</h2>
@@ -50,377 +50,419 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <th scope="col">Conf.</th>
 <th scope="col">Cost</th>
 <th scope="col">Price basis</th>
+<th scope="col">Where to buy, and files</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Linear rail</td>
+<td><a href="viewer.html?part=rail" title="Show this part in the 3D model">Linear rail</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>HIWIN MGNR12R, 595 mm (24 holes)</td>
 <td>A</td>
 <td>$240.00 est.</td>
 <td>genuine HIWIN; a clone rail and block set is about 25</td>
+<td><a href="https://www.amazon.com/s?k=HIWIN+MGNR12R+linear+rail+600mm" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=HIWIN+MGNR12R+linear+rail+600mm" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=HIWIN+MGNR12R+linear+rail+600mm" target="_blank" rel="noopener noreferrer">AliExpress search</a><br><a href="https://www.amazon.com/s?k=MGN12H+linear+rail+600mm" target="_blank" rel="noopener noreferrer">Amazon search</a></td>
 </tr>
 <tr>
-<td>Rail screws and T-nuts</td>
+<td><a href="viewer.html?part=rail_fix" title="Show this part in the 3D model">Rail screws and T-nuts</a></td>
 <td>4</td>
 <td>Steel</td>
 <td>M3 x 10 socket screws into M3 drop-in T-nuts for an 8 mm slot</td>
 <td>B</td>
 <td>-</td>
-<td>PETG spool</td>
+<td>counted with the fasteners below</td>
+<td><a href="https://www.amazon.com/s?k=M3+drop-in+T-nut+8mm+slot+40+series" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3+drop-in+T-nut+8mm+slot+40+series" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=M3+drop-in+T-nut+8mm+slot+40+series" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Rail block</td>
+<td><a href="viewer.html?part=rail_block" title="Show this part in the 3D model">Rail block</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>HIWIN MGN12H</td>
 <td>A</td>
 <td>$220.00</td>
 <td>genuine, from a UK listing at 43.50 GBP</td>
+<td><a href="https://www.amazon.com/s?k=HIWIN+MGN12H+carriage+block" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=HIWIN+MGN12H+carriage+block" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=HIWIN+MGN12H+carriage+block" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Tuning machine</td>
+<td><a href="viewer.html?part=tuner" title="Show this part in the 3D model">Tuning machine</a></td>
 <td>4</td>
 <td>Steel and zinc</td>
 <td>Gotoh GB707, set of four in line</td>
 <td>A</td>
 <td>$47.00</td>
 <td>Gotoh GB707 set of four (Warmoth)</td>
+<td><a href="https://www.amazon.com/s?k=Gotoh+GB707+bass+tuners+4+in+line" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.sweetwater.com/store/search.php?s=Gotoh+GB707+bass+tuners+4+in+line" target="_blank" rel="noopener noreferrer">Sweetwater search</a><br><a href="https://reverb.com/marketplace?query=Gotoh+GB707+bass+tuners+4+in+line" target="_blank" rel="noopener noreferrer">Reverb search</a><br><a href="https://www.stewmac.com/search/?q=GB707" target="_blank" rel="noopener noreferrer">StewMac search</a></td>
 </tr>
 <tr>
-<td>Carriage motor</td>
+<td><a href="viewer.html?part=drive_motor" title="Show this part in the 3D model">Carriage motor</a></td>
 <td>4</td>
 <td>-</td>
 <td>StepperOnline 17HS19-2004S1</td>
 <td>A</td>
 <td>$38.48</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=STEPPERONLINE+17HS19-2004S1+Nema+17+stepper+motor" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.omc-stepperonline.com/index.php?route=product/search&amp;search=17HS19-2004S1" target="_blank" rel="noopener noreferrer">StepperOnline search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=17HS19-2004S1" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Drive pulley</td>
+<td><a href="viewer.html?part=drive_pulley" title="Show this part in the 3D model">Drive pulley</a></td>
 <td>4</td>
 <td>Aluminium</td>
 <td>GT2 20-tooth pulley, 5 mm bore, for 6 mm belt, 16 mm long</td>
 <td>B</td>
 <td>$8.96</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=GT2+20+tooth+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=GT2+20+tooth+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=GT2+20+tooth+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Idler pulley</td>
+<td><a href="viewer.html?part=idler_pulley" title="Show this part in the 3D model">Idler pulley</a></td>
 <td>4</td>
 <td>Aluminium</td>
 <td>GT2 20-tooth toothed idler, 5 mm bore (Ooznest TBTI-GT-2MR-20-6-5 or same)</td>
 <td>B</td>
 <td>$8.00</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=GT2+20+tooth+toothed+idler+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=GT2+20+tooth+toothed+idler+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=GT2+20+tooth+toothed+idler+pulley+5mm+bore+6mm+belt" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Belt</td>
+<td><a href="viewer.html?part=belt" title="Show this part in the 3D model">Belt</a></td>
 <td>4</td>
 <td>Rubber, glass cords</td>
 <td>GT2 belt, 6 mm wide, open length, 1.6 m per string</td>
 <td>B</td>
 <td>$14.40</td>
 <td>1.6 m at 2.25 per metre</td>
+<td><a href="https://www.amazon.com/s?k=GT2+timing+belt+6mm+open+10m" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=GT2+timing+belt+6mm+open+10m" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=GT2+timing+belt+6mm+open+10m" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Fret pin</td>
+<td><a href="viewer.html?part=anvil_roller" title="Show this part in the 3D model">Fret pin</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>Dowel pin 8 x 36 mm, ISO 8734 (McMaster 91595A560)</td>
 <td>B</td>
 <td>$12.00 est.</td>
 <td>pack</td>
+<td><a href="https://www.mcmaster.com/91595A560/" target="_blank" rel="noopener noreferrer">McMaster-Carr 91595A560</a><br><a href="https://www.amazon.com/s?k=8mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=8mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=8mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Clamp roller</td>
+<td><a href="viewer.html?part=clamp_roller" title="Show this part in the 3D model">Clamp roller</a></td>
 <td>4</td>
 <td>Steel</td>
 <td>U623ZZ U-groove bearing, 3 x 10 x 4 mm, plus two 3 mm nylon spacers</td>
 <td>B</td>
 <td>$9.00 est.</td>
 <td>pack of 10 bearings; plus nylon spacers</td>
+<td><a href="https://www.amazon.com/s?k=U623ZZ+U+groove+bearing+3x10x4" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=U623ZZ+U+groove+bearing+3x10x4" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=U623ZZ+U+groove+bearing+3x10x4" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Roller axle</td>
+<td><a href="viewer.html?part=roller_axle" title="Show this part in the 3D model">Roller axle</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>Dowel pin 3 x 24 mm (McMaster 91595A130)</td>
 <td>B</td>
 <td>$10.00 est.</td>
 <td>pack</td>
+<td><a href="https://www.mcmaster.com/91595A130/" target="_blank" rel="noopener noreferrer">McMaster-Carr 91595A130</a><br><a href="https://www.amazon.com/s?k=3mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=3mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=3mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Lever pivot</td>
+<td><a href="viewer.html?part=lever_pivot" title="Show this part in the 3D model">Lever pivot</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>Dowel pin 3 x 36 mm (McMaster 91595A140)</td>
 <td>B</td>
 <td>$10.00 est.</td>
 <td>pack</td>
+<td><a href="https://www.mcmaster.com/91595A140/" target="_blank" rel="noopener noreferrer">McMaster-Carr 91595A140</a><br><a href="https://www.amazon.com/s?k=3mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=3mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=3mm+x+36mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Spring pin</td>
+<td><a href="viewer.html?part=spring_pin" title="Show this part in the 3D model">Spring pin</a></td>
 <td>4</td>
 <td>Hardened steel</td>
 <td>Dowel pin 2 x 24 mm, ISO 8734 (Zoro M39078.020.0024, pack of 25)</td>
 <td>B</td>
 <td>$6.15</td>
 <td>pack of 25</td>
+<td><a href="https://www.zoro.com/search?q=dowel+pin+2mm+x+24mm+ISO+8734" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.amazon.com/s?k=2mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=2mm+x+24mm+hardened+steel+dowel+pin" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Clamp spring</td>
+<td><a href="viewer.html?part=clamp_spring" title="Show this part in the 3D model">Clamp spring</a></td>
 <td>8</td>
 <td>Music wire</td>
 <td>Lee Spring LEM050AB04M, two per carriage</td>
 <td>A</td>
 <td>$70.96</td>
 <td>Lee Spring single price; far cheaper in quantity</td>
+<td><a href="https://www.leespring.com/extension-springs" target="_blank" rel="noopener noreferrer">Lee Spring extension springs (look up LEM050AB04M)</a><br><a href="https://www.amazon.com/s?k=extension+spring+3.5mm+outside+diameter+25mm+music+wire" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=extension+spring+3.5mm+x+25mm" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Pickup</td>
+<td><a href="viewer.html?part=pickup" title="Show this part in the 3D model">Pickup</a></td>
 <td>4</td>
 <td>-</td>
 <td>Cycfi Nu Capsule, one per string (sold as a 4-pack, SKU NCAP4)</td>
 <td>B</td>
 <td>$119.99</td>
 <td>Cycfi 4-pack</td>
+<td><a href="https://www.cycfi.com/product/nu-capsule/" target="_blank" rel="noopener noreferrer">Cycfi product page</a><br><a href="https://reverb.com/marketplace?query=Cycfi+Nu+capsule" target="_blank" rel="noopener noreferrer">Reverb search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=Cycfi+Nu+capsule+pickup" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Homing switch</td>
+<td><a href="viewer.html?part=home_switch" title="Show this part in the 3D model">Homing switch</a></td>
 <td>4</td>
 <td>-</td>
 <td>Omron SS-5GL microswitch with hinge lever</td>
 <td>B</td>
 <td>$16.00 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=Omron+SS-5GL" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Omron+SS-5GL" target="_blank" rel="noopener noreferrer">DigiKey search</a><br><a href="https://www.mouser.com/c/?q=Omron+SS-5GL" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>Damper solenoid</td>
+<td><a href="viewer.html?part=damper_solenoid" title="Show this part in the 3D model">Damper solenoid</a></td>
 <td>4</td>
 <td>-</td>
 <td>Adafruit 412 (TAU0730TM), 12 V</td>
 <td>A</td>
 <td>$30.00</td>
 <td></td>
+<td><a href="https://www.adafruit.com/product/412" target="_blank" rel="noopener noreferrer">Adafruit product page</a><br><a href="https://www.amazon.com/s?k=12V+push+pull+solenoid+small+frame" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Adafruit+412" target="_blank" rel="noopener noreferrer">DigiKey search</a></td>
 </tr>
 <tr>
-<td>Damper plunger</td>
+<td><a href="viewer.html?part=damper_plunger" title="Show this part in the 3D model">Damper plunger</a></td>
 <td>4</td>
 <td>-</td>
 <td>Part of the solenoid</td>
 <td>A</td>
 <td>$0.00</td>
 <td>part of the solenoid</td>
+<td>Part of the damper solenoid.</td>
 </tr>
 <tr>
-<td>Lift servo</td>
+<td><a href="viewer.html?part=lift_servo" title="Show this part in the 3D model">Lift servo</a></td>
 <td>4</td>
 <td>-</td>
 <td>TowerPro MG90S</td>
 <td>B</td>
 <td>$10.36</td>
 <td>Waveshare listing; genuine TowerPro costs more</td>
+<td><a href="https://www.amazon.com/s?k=MG90S+metal+gear+micro+servo" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=MG90S+metal+gear+micro+servo" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG90S+metal+gear+micro+servo" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Guitar picks</td>
+<td><a href="viewer.html?part=pick" title="Show this part in the 3D model">Guitar picks</a></td>
 <td>16</td>
 <td>Tortex</td>
 <td>Dunlop Tortex Standard 0.73 mm (418P.73), four per wheel</td>
 <td>B</td>
 <td>$11.52</td>
 <td>pack of 12</td>
+<td><a href="https://www.amazon.com/s?k=Dunlop+Tortex+Standard+.73mm+418P.73" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.sweetwater.com/store/search.php?s=Dunlop+Tortex+Standard+.73mm+418P.73" target="_blank" rel="noopener noreferrer">Sweetwater search</a><br><a href="https://reverb.com/marketplace?query=Dunlop+Tortex+Standard+.73mm+418P.73" target="_blank" rel="noopener noreferrer">Reverb search</a></td>
 </tr>
 <tr>
-<td>Shaft hub</td>
+<td><a href="viewer.html?part=pick_hub" title="Show this part in the 3D model">Shaft hub</a></td>
 <td>4</td>
 <td>Aluminium</td>
 <td>Pololu 1998, universal mounting hub for 5 mm shaft</td>
 <td>A</td>
 <td>$22.98</td>
 <td>pack of 2</td>
+<td><a href="https://www.pololu.com/product/1998" target="_blank" rel="noopener noreferrer">Pololu product page</a><br><a href="https://www.amazon.com/s?k=Pololu+universal+aluminum+mounting+hub+5mm+shaft" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=Pololu+1998+mounting+hub+5mm" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Pick motor</td>
+<td><a href="viewer.html?part=pick_motor" title="Show this part in the 3D model">Pick motor</a></td>
 <td>4</td>
 <td>-</td>
 <td>StepperOnline 17HS19-2004S1</td>
 <td>A</td>
 <td>$38.48</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=STEPPERONLINE+17HS19-2004S1+Nema+17+stepper+motor" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.omc-stepperonline.com/index.php?route=product/search&amp;search=17HS19-2004S1" target="_blank" rel="noopener noreferrer">StepperOnline search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=17HS19-2004S1" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Shaft collar</td>
+<td><a href="viewer.html?part=shaft_collar" title="Show this part in the 3D model">Shaft collar</a></td>
 <td>4</td>
 <td>Steel</td>
 <td>6 mm set-screw collar, 12 mm outside, 8 mm wide (RS 823-6939 or same)</td>
 <td>B</td>
 <td>$8.00 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=6mm+shaft+collar+set+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6mm+shaft+collar+set+screw" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=6mm+shaft+collar+set+screw" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Wiring duct</td>
+<td><a href="viewer.html?part=duct" title="Show this part in the 3D model">Wiring duct</a></td>
 <td>1</td>
 <td>PVC</td>
 <td>Slotted wiring duct 40 x 40 mm with lid, 1 m, cut to 960 mm</td>
 <td>B</td>
 <td>$12.00 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=slotted+wiring+duct+40mm+x+40mm+with+cover" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=slotted+wiring+duct+40mm+x+40mm+with+cover" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=slotted+wiring+duct+40mm+x+40mm+with+cover" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Stepper driver</td>
+<td><a href="viewer.html?part=driver" title="Show this part in the 3D model">Stepper driver</a></td>
 <td>8</td>
 <td>-</td>
 <td>Adafruit 6121, TMC2209 stepper motor driver breakout, with a 9 x 9 mm stick-on heatsink</td>
 <td>A</td>
 <td>$79.60</td>
 <td>board 8.95 on Adafruit's page, out of stock there when read; plus an estimated 1.00 for the heatsink</td>
+<td><a href="https://www.adafruit.com/product/6121" target="_blank" rel="noopener noreferrer">Adafruit product page</a><br><a href="https://www.amazon.com/s?k=TMC2209+stepper+driver+breakout" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Adafruit+6121" target="_blank" rel="noopener noreferrer">DigiKey search</a></td>
 </tr>
 <tr>
-<td>Raspberry Pi Zero 2 W</td>
+<td><a href="viewer.html?part=pi_zero" title="Show this part in the 3D model">Raspberry Pi Zero 2 W</a></td>
 <td>1</td>
 <td>-</td>
 <td>Raspberry Pi Zero 2 W with header (Adafruit 5291 or any reseller), plus a 16 GB microSD card</td>
 <td>B</td>
 <td>$27.00</td>
 <td>board 19.05 plus an estimated 8 for the card</td>
+<td><a href="https://www.adafruit.com/product/5291" target="_blank" rel="noopener noreferrer">Adafruit product page</a><br><a href="https://www.amazon.com/s?k=Raspberry+Pi+Zero+2+W+with+header" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Raspberry+Pi+Zero+2+W" target="_blank" rel="noopener noreferrer">DigiKey search</a></td>
 </tr>
 <tr>
-<td>Raspberry Pi Pico 2 on a screw-terminal breakout</td>
+<td><a href="viewer.html?part=pico" title="Show this part in the 3D model">Raspberry Pi Pico 2 on a screw-terminal breakout</a></td>
 <td>1</td>
 <td>-</td>
 <td>Raspberry Pi Pico 2 with headers, on a screw-terminal breakout (Adafruit 5095 or PTSolns Pico BoB)</td>
 <td>C</td>
 <td>$32.00</td>
 <td>breakout 24.95 plus Pico 2 with headers, about 7</td>
+<td><a href="https://www.amazon.com/s?k=Raspberry+Pi+Pico+2+with+headers" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.amazon.com/s?k=Raspberry+Pi+Pico+screw+terminal+breakout+board" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.adafruit.com/product/5095" target="_blank" rel="noopener noreferrer">Adafruit product page</a><br><a href="https://www.digikey.com/en/products/result?keywords=Raspberry+Pi+Pico+2" target="_blank" rel="noopener noreferrer">DigiKey search</a></td>
 </tr>
 <tr>
-<td>Solenoid driver</td>
+<td><a href="viewer.html?part=sol_driver" title="Show this part in the 3D model">Solenoid driver</a></td>
 <td>1</td>
 <td>-</td>
 <td>Adafruit 6318, I2C to 8-channel solenoid driver</td>
 <td>B</td>
 <td>$14.95</td>
 <td></td>
+<td><a href="https://www.adafruit.com/product/6318" target="_blank" rel="noopener noreferrer">Adafruit product page</a><br><a href="https://www.digikey.com/en/products/result?keywords=Adafruit+6318" target="_blank" rel="noopener noreferrer">DigiKey search</a><br><a href="https://www.mouser.com/c/?q=Adafruit+6318" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>5 V regulator</td>
+<td><a href="viewer.html?part=reg_5v" title="Show this part in the 3D model">5 V regulator</a></td>
 <td>1</td>
 <td>-</td>
 <td>Pololu 2851 (D24V50F5), 5 V 5 A step-down</td>
 <td>A</td>
 <td>$32.95</td>
 <td></td>
+<td><a href="https://www.pololu.com/product/2851" target="_blank" rel="noopener noreferrer">Pololu product page</a><br><a href="https://www.amazon.com/s?k=Pololu+D24V50F5" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=Pololu+D24V50F5" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>12 V regulator</td>
+<td><a href="viewer.html?part=reg_12v" title="Show this part in the 3D model">12 V regulator</a></td>
 <td>1</td>
 <td>-</td>
 <td>Pololu 2855 (D24V22F12), 12 V 2.2 A step-down</td>
 <td>A</td>
 <td>$27.95</td>
 <td></td>
+<td><a href="https://www.pololu.com/product/2855" target="_blank" rel="noopener noreferrer">Pololu product page</a><br><a href="https://www.amazon.com/s?k=Pololu+D24V22F12" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=Pololu+D24V22F12" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Power supply</td>
+<td><a href="viewer.html?part=psu" title="Show this part in the 3D model">Power supply</a></td>
 <td>1</td>
 <td>-</td>
 <td>Mean Well GST280A24-C6P, 24 V 11.67 A sealed desktop supply, plus a mains lead with a C13 plug</td>
 <td>B</td>
 <td>$85.50</td>
 <td>Master Electronics</td>
+<td><a href="https://www.amazon.com/s?k=Mean+Well+GST280A24-C6P" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Mean+Well+GST280A24-C6P" target="_blank" rel="noopener noreferrer">DigiKey search</a><br><a href="https://www.mouser.com/c/?q=Mean+Well+GST280A24-C6P" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>Supply connector</td>
+<td><a href="viewer.html?part=psu_plug" title="Show this part in the 3D model">Supply connector</a></td>
 <td>1</td>
 <td>-</td>
 <td>Six-way Molex-style housing and crimp pins to mate with the supply's output plug</td>
 <td>C</td>
 <td>$6.00 est.</td>
 <td>housing, pins and a mains lead not included</td>
+<td><a href="https://www.amazon.com/s?k=Mini-Fit+Jr+6+position+receptacle+housing+and+crimp+terminals" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Mini-Fit+Jr+6+position+receptacle+housing+and+crimp+terminals" target="_blank" rel="noopener noreferrer">DigiKey search</a><br><a href="https://www.mouser.com/c/?q=Mini-Fit+Jr+6+position+receptacle+housing+and+crimp+terminals" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>Bus bar</td>
+<td><a href="viewer.html?part=terminal_strip" title="Show this part in the 3D model">Bus bar</a></td>
 <td>2</td>
 <td>Brass on a plastic base</td>
 <td>12-way screw bus bar, about 140 x 15 mm, 100 A class (sold in red and black pairs for boats and cars)</td>
 <td>C</td>
 <td>$16.00 est.</td>
 <td>pair of bus bars</td>
+<td><a href="https://www.amazon.com/s?k=12+way+bus+bar+terminal+block+100A+red+black+pair" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=12+way+bus+bar+terminal+block+100A+red+black+pair" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=12+way+bus+bar+terminal+block+100A+red+black+pair" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>24 V fuse</td>
+<td><a href="viewer.html?part=fuse_holder" title="Show this part in the 3D model">24 V fuse</a></td>
 <td>1</td>
 <td>-</td>
 <td>Screw-down ATO blade-fuse holder with a 10 A fuse</td>
 <td>C</td>
 <td>$6.00 est.</td>
 <td>holder and fuses</td>
+<td><a href="https://www.amazon.com/s?k=ATO+blade+fuse+holder+screw+terminal+with+10A+fuse" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=ATO+blade+fuse+holder+screw+terminal+with+10A+fuse" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=ATO+blade+fuse+holder+screw+terminal+with+10A+fuse" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Lever connector</td>
+<td><a href="viewer.html?part=lever_connector" title="Show this part in the 3D model">Lever connector</a></td>
 <td>5</td>
 <td>-</td>
 <td>Wago 221-415, five-way</td>
 <td>B</td>
 <td>$7.50 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=Wago+221-415" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.digikey.com/en/products/result?keywords=Wago+221-415" target="_blank" rel="noopener noreferrer">DigiKey search</a><br><a href="https://www.mouser.com/c/?q=Wago+221-415" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>Output jack</td>
+<td><a href="viewer.html?part=jack" title="Show this part in the 3D model">Output jack</a></td>
 <td>1</td>
 <td>-</td>
 <td>1/4 in mono panel jack (Switchcraft 11 or same)</td>
 <td>B</td>
 <td>$4.00 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=Switchcraft+11+1%2F4+inch+mono+jack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.sweetwater.com/store/search.php?s=Switchcraft+11+jack" target="_blank" rel="noopener noreferrer">Sweetwater search</a><br><a href="https://www.mouser.com/c/?q=Switchcraft+11" target="_blank" rel="noopener noreferrer">Mouser search</a></td>
 </tr>
 <tr>
-<td>Carriage motor lead</td>
+<td><a href="viewer.html?part=motor_cable" title="Show this part in the 3D model">Carriage motor lead</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>The motor's own 1 m four-wire lead</td>
 <td>B</td>
 <td>$0.00</td>
 <td>the motors come with 1 m leads, which reach</td>
+<td>Comes with the carriage motor.</td>
 </tr>
 <tr>
-<td>Pick motor lead</td>
+<td><a href="viewer.html?part=pick_motor_cable" title="Show this part in the 3D model">Pick motor lead</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>The motor's own 1 m four-wire lead</td>
 <td>B</td>
 <td>$0.00</td>
 <td>comes with the motor</td>
+<td>Comes with the pick motor.</td>
 </tr>
 <tr>
-<td>Servo lead</td>
+<td><a href="viewer.html?part=servo_cable" title="Show this part in the 3D model">Servo lead</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>3-core servo extension lead, 1.5 m</td>
 <td>B</td>
 <td>$12.00 est.</td>
 <td></td>
+<td><a href="https://www.amazon.com/s?k=servo+extension+cable+150cm+3+pin" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=servo+extension+cable+150cm+3+pin" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=servo+extension+cable+150cm+3+pin" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Cable ties and wiring sundries</td>
+<td><a href="viewer.html?part=harness" title="Show this part in the 3D model">Cable ties and wiring sundries</a></td>
 <td>3</td>
 <td>Nylon</td>
 <td>Three reusable cable ties (drawn) and a pack of 100 small ones; plus ferrules, heat-shrink sleeving, labels, four 10 kilohm resistors, a 5 mm ring terminal, solder, and 40 socket-ended jumper leads for the driver header pins</td>
 <td>B</td>
 <td>$15.00 est.</td>
 <td>ties, ferrules, heat-shrink, labels, resistors, jumper leads</td>
+<td><a href="https://www.amazon.com/s?k=reusable+cable+ties" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=reusable+cable+ties" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=reusable+cable+ties" target="_blank" rel="noopener noreferrer">AliExpress search</a><br><a href="https://www.amazon.com/s?k=wire+ferrule+kit+22+AWG+20+AWG" target="_blank" rel="noopener noreferrer">Amazon search</a></td>
 </tr>
 <tr>
-<td>String</td>
+<td><a href="viewer.html?part=string" title="Show this part in the 3D model">String</a></td>
 <td>4</td>
 <td>Nickel-plated steel</td>
 <td>D'Addario EXL170, long scale</td>
 <td>B</td>
 <td>$21.99</td>
 <td>one set</td>
+<td><a href="https://www.amazon.com/s?k=D%27Addario+EXL170+bass+strings+long+scale" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.sweetwater.com/store/search.php?s=D%27Addario+EXL170+bass+strings+long+scale" target="_blank" rel="noopener noreferrer">Sweetwater search</a><br><a href="https://reverb.com/marketplace?query=D%27Addario+EXL170+bass+strings+long+scale" target="_blank" rel="noopener noreferrer">Reverb search</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -435,170 +477,189 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <th scope="col">Conf.</th>
 <th scope="col">Cost</th>
 <th scope="col">Price basis</th>
+<th scope="col">Where to buy, and files</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Beam</td>
+<td><a href="viewer.html?part=beam" title="Show this part in the 3D model">Beam</a></td>
 <td>2</td>
 <td>6105-T5 aluminium</td>
 <td>80/20 part 1530, two pieces cut to 1114 mm</td>
 <td>B</td>
 <td>$180.58</td>
 <td>80/20 1530, 48 in length (Zoro)</td>
+<td><a href="https://8020.net/1530.html" target="_blank" rel="noopener noreferrer">80/20 product page</a><br><a href="https://www.amazon.com/s?k=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Baseboard</td>
+<td><a href="viewer.html?part=baseboard" title="Show this part in the 3D model">Baseboard</a></td>
 <td>1</td>
 <td>18 mm birch plywood</td>
 <td>Cut to 1220 x 485 mm</td>
 <td>A</td>
 <td>$30.00 est.</td>
 <td>quarter sheet of 18 mm birch plywood plus bumpers</td>
+<td><a href="https://www.amazon.com/s?k=18mm+baltic+birch+plywood+sheet" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.homedepot.com/s/3%2F4%20birch%20plywood%202x4" target="_blank" rel="noopener noreferrer">Home Depot search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=18mm+birch+plywood+sheet" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Nut rod</td>
+<td><a href="viewer.html?part=nut_rod" title="Show this part in the 3D model">Nut rod</a></td>
 <td>1</td>
 <td>Ground steel</td>
 <td>6 mm precision shaft, 150 mm</td>
 <td>C</td>
 <td>$7.00 est.</td>
 <td>6 mm ground shaft, 400 mm, cut into nut and bridge rods</td>
+<td><a href="https://www.amazon.com/s?k=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Bridge rod</td>
+<td><a href="viewer.html?part=bridge_rod" title="Show this part in the 3D model">Bridge rod</a></td>
 <td>1</td>
 <td>Ground steel</td>
 <td>6 mm precision shaft, 150 mm</td>
 <td>C</td>
 <td>$0.00 est.</td>
 <td>from the same shaft</td>
+<td><a href="https://www.amazon.com/s?k=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Anchor bar</td>
+<td><a href="viewer.html?part=anchor_bar" title="Show this part in the 3D model">Anchor bar</a></td>
 <td>1</td>
 <td>6105-T5 aluminium</td>
 <td>80/20 part 1530, one piece cut to 152.4 mm (6 in)</td>
 <td>B</td>
 <td>$12.00 est.</td>
 <td>6 in of 1530 at about 1.9 per inch</td>
+<td><a href="https://8020.net/1530.html" target="_blank" rel="noopener noreferrer">80/20 product page</a><br><a href="https://www.amazon.com/s?k=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=80%2F20+1530+T-slot+aluminum+extrusion+15+series" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/anchor_bar.stl" download>STL</a> · <a href="parts/anchor_bar.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Damper pad</td>
+<td><a href="viewer.html?part=damper_pad" title="Show this part in the 3D model">Damper pad</a></td>
 <td>4</td>
 <td>Wool felt</td>
 <td>Self-adhesive felt dot, 9.5 mm x 1.6 mm (Lee Valley 40026, pack of 60)</td>
 <td>B</td>
 <td>$2.40</td>
 <td>pack of 60</td>
+<td><a href="https://www.amazon.com/s?k=self+adhesive+wool+felt+dots+3%2F8+inch" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=self+adhesive+wool+felt+dots+3%2F8+inch" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=self+adhesive+wool+felt+dots+3%2F8+inch" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Gantry side rail, front</td>
+<td><a href="viewer.html?part=gantry_side" title="Show this part in the 3D model">Gantry side rail, front</a></td>
 <td>1</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, cut to 365 mm</td>
 <td>B</td>
 <td>$22.00 est.</td>
 <td>pack of four 500 mm lengths of generic 2020 extrusion, estimated; the cut plan is in <a href="assembly.html">the assembly guide</a></td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/gantry_side.stl" download>STL</a> · <a href="parts/gantry_side.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Gantry spacer</td>
+<td><a href="viewer.html?part=gantry_spacer" title="Show this part in the 3D model">Gantry spacer</a></td>
 <td>4</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, four slices 18 mm long</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>from the same pack</td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/gantry_spacer.stl" download>STL</a> · <a href="parts/gantry_spacer.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Gantry post</td>
+<td><a href="viewer.html?part=gantry_post" title="Show this part in the 3D model">Gantry post</a></td>
 <td>4</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, four pieces cut to 108.9 mm</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>from the same pack</td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
-<td>Servo bar</td>
+<td><a href="viewer.html?part=servo_bar" title="Show this part in the 3D model">Servo bar</a></td>
 <td>2</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, two pieces cut to 188.4 mm</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>from the same pack</td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/servo_bar__servo_bar0.stl" download>STL servo_bar0</a> · <a href="parts/servo_bar__servo_bar1.stl" download>STL servo_bar1</a> · <a href="parts/servo_bar__servo_bar0.step" download>STEP servo_bar0</a> · <a href="parts/servo_bar__servo_bar1.step" download>STEP servo_bar1</a></td>
 </tr>
 <tr>
-<td>Damper bar</td>
+<td><a href="viewer.html?part=damper_bar" title="Show this part in the 3D model">Damper bar</a></td>
 <td>1</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, cut to 228.4 mm</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>from the same pack</td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/damper_bar.stl" download>STL</a> · <a href="parts/damper_bar.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Pivot rod</td>
+<td><a href="viewer.html?part=pivot_rod" title="Show this part in the 3D model">Pivot rod</a></td>
 <td>2</td>
 <td>Ground steel</td>
 <td>6 mm precision shaft, 252 mm</td>
 <td>C</td>
 <td>$14.00 est.</td>
 <td>6 mm ground shaft, 400 mm each</td>
+<td><a href="https://www.amazon.com/s?k=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=6mm+linear+shaft+400mm+hardened+chrome" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Homing switch cable</td>
+<td><a href="viewer.html?part=switch_cable" title="Show this part in the 3D model">Homing switch cable</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>2-core 24 AWG sheathed cable</td>
 <td>B</td>
 <td>$8.00 est.</td>
 <td>10 m reel of 2-core, shared with the dampers</td>
+<td><a href="https://www.amazon.com/s?k=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Damper cable</td>
+<td><a href="viewer.html?part=damper_cable" title="Show this part in the 3D model">Damper cable</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>2-core 24 AWG sheathed cable</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>same reel</td>
+<td><a href="https://www.amazon.com/s?k=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=2+conductor+24+AWG+sheathed+cable+10m" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Pickup lead</td>
+<td><a href="viewer.html?part=pickup_cable" title="Show this part in the 3D model">Pickup lead</a></td>
 <td>4</td>
 <td>Copper</td>
 <td>3-core shielded cable (supply, ground, signal)</td>
 <td>B</td>
 <td>$6.00 est.</td>
 <td>4 m</td>
+<td><a href="https://www.amazon.com/s?k=3+conductor+shielded+cable+24+AWG" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=3+conductor+shielded+cable+24+AWG" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=3+conductor+shielded+cable+24+AWG" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Logic cables</td>
+<td><a href="viewer.html?part=logic_cable" title="Show this part in the 3D model">Logic cables</a></td>
 <td>7</td>
 <td>Copper</td>
 <td>Multicore signal cable (two per driver tray), a STEMMA QT lead and a short OTG cable with a micro-USB plug at both ends</td>
 <td>B</td>
 <td>$22.00 est.</td>
 <td>3 m of 12-core, QT lead, USB cable</td>
+<td><a href="https://www.amazon.com/s?k=12+conductor+24+AWG+signal+cable" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=12+conductor+24+AWG+signal+cable" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=12+conductor+24+AWG+signal+cable" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Power wiring</td>
+<td><a href="viewer.html?part=power_wire" title="Show this part in the 3D model">Power wiring</a></td>
 <td>14</td>
 <td>Copper</td>
 <td>16 AWG red and black from the supply connector, 20 AWG pairs to the drivers (their terminals take nothing thicker), 22 AWG hook-up wire on the controller tray</td>
 <td>B</td>
 <td>$20.00 est.</td>
 <td>wire, mains lead, USB cable</td>
+<td><a href="https://www.amazon.com/s?k=16+AWG+silicone+wire+red+black" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=16+AWG+silicone+wire+red+black" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=16+AWG+silicone+wire+red+black" target="_blank" rel="noopener noreferrer">AliExpress search</a></td>
 </tr>
 <tr>
-<td>Gantry side rail, rear</td>
+<td><a href="viewer.html?part=gantry_rear" title="Show this part in the 3D model">Gantry side rail, rear</a></td>
 <td>1</td>
 <td>6105-T5 aluminium</td>
 <td>2020 T-slot extrusion, cut to 365 mm</td>
 <td>B</td>
 <td>$0.00 est.</td>
 <td>from the same pack</td>
+<td><a href="https://www.amazon.com/s?k=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=2020+aluminum+extrusion+500mm+4+pack" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/gantry_rear.stl" download>STL</a> · <a href="parts/gantry_rear.step" download>STEP</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -613,44 +674,49 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <th scope="col">Conf.</th>
 <th scope="col">Cost</th>
 <th scope="col">Price basis</th>
+<th scope="col">Where to buy, and files</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Tie plate</td>
+<td><a href="viewer.html?part=tie_plate" title="Show this part in the 3D model">Tie plate</a></td>
 <td>3</td>
 <td>6061 aluminium</td>
 <td>Flat bar 1/4 x 2 in, cut to 152 mm, eight 5.5 mm holes</td>
 <td>A</td>
 <td>$12.00 est.</td>
 <td>one 2 ft bar</td>
+<td><a href="https://www.amazon.com/s?k=6061+aluminum+flat+bar+1%2F4+x+2+inch" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=6061+aluminum+flat+bar+1%2F4+x+2+inch" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6061+aluminum+flat+bar+1%2F4+x+2+inch" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/tie_plate.stl" download>STL</a> · <a href="parts/tie_plate.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Headstock plate</td>
+<td><a href="viewer.html?part=tuner_bar" title="Show this part in the 3D model">Headstock plate</a></td>
 <td>1</td>
 <td>6061 aluminium</td>
 <td>Flat bar 1/2 x 6 in, cut to 92 mm</td>
 <td>A</td>
 <td>$35.00 est.</td>
 <td>one 12 in piece of 1/2 x 6 in bar makes plate and riser</td>
+<td><a href="https://www.amazon.com/s?k=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/tuner_bar.stl" download>STL</a> · <a href="parts/tuner_bar.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Headstock riser</td>
+<td><a href="viewer.html?part=headstock_riser" title="Show this part in the 3D model">Headstock riser</a></td>
 <td>1</td>
 <td>6061 aluminium</td>
 <td>Flat bar 1/2 x 6 in, cut to 60 mm, eight 5.5 mm holes</td>
 <td>A</td>
 <td>$0.00 est.</td>
 <td>from the same bar</td>
+<td><a href="https://www.amazon.com/s?k=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6061+aluminum+flat+bar+1%2F2+x+6+inch+12+inch+long" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/headstock_riser.stl" download>STL</a> · <a href="parts/headstock_riser.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Motor bracket</td>
+<td><a href="viewer.html?part=drive_plate" title="Show this part in the 3D model">Motor bracket</a></td>
 <td>4</td>
 <td>6061 aluminium</td>
 <td>Angle 2 x 2 x 1/8 in, cut to 48 mm</td>
 <td>A</td>
 <td>$8.00 est.</td>
 <td>1 ft of angle</td>
+<td><a href="https://www.amazon.com/s?k=6061+aluminum+angle+2+x+2+x+1%2F8+inch" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=6061+aluminum+angle+2+x+2+x+1%2F8+inch" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=6061+aluminum+angle+2+x+2+x+1%2F8+inch" target="_blank" rel="noopener noreferrer">eBay search</a><br>Files: <a href="parts/drive_plate__dplate-1.stl" download>STL dplate-1</a> · <a href="parts/drive_plate__dplate1.stl" download>STL dplate1</a> · <a href="parts/drive_plate__dplate-1.step" download>STEP dplate-1</a> · <a href="parts/drive_plate__dplate1.step" download>STEP dplate1</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -665,170 +731,189 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <th scope="col">Conf.</th>
 <th scope="col">Cost</th>
 <th scope="col">Price basis</th>
+<th scope="col">Where to buy, and files</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Beam standoff</td>
+<td><a href="viewer.html?part=foot" title="Show this part in the 3D model">Beam standoff</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file foot</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/foot.stl" download>STL</a> · <a href="parts/foot.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Nut block with ramps</td>
+<td><a href="viewer.html?part=nut_block" title="Show this part in the 3D model">Nut block with ramps</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file nut_block</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/nut_block.stl" download>STL</a> · <a href="parts/nut_block__nut_block-1.stl" download>STL nut_block-1</a> · <a href="parts/nut_block__nut_block1.stl" download>STL nut_block1</a> · <a href="parts/nut_block.step" download>STEP</a> · <a href="parts/nut_block__nut_block-1.step" download>STEP nut_block-1</a> · <a href="parts/nut_block__nut_block1.step" download>STEP nut_block1</a></td>
 </tr>
 <tr>
-<td>Bridge bar</td>
+<td><a href="viewer.html?part=bridge_bar" title="Show this part in the 3D model">Bridge bar</a></td>
 <td>1</td>
 <td>PETG</td>
 <td>Print file bridge_bar</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/bridge_bar.stl" download>STL</a> · <a href="parts/bridge_bar.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Idler post</td>
+<td><a href="viewer.html?part=idler_post" title="Show this part in the 3D model">Idler post</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file idler_post</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/idler_post__ipost-1.stl" download>STL ipost-1</a> · <a href="parts/idler_post__ipost1.stl" download>STL ipost1</a> · <a href="parts/idler_post__ipost-1.step" download>STEP ipost-1</a> · <a href="parts/idler_post__ipost1.step" download>STEP ipost1</a></td>
 </tr>
 <tr>
-<td>Carriage</td>
+<td><a href="viewer.html?part=carriage" title="Show this part in the 3D model">Carriage</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file carriage (two hands)</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/carriage__car-1.stl" download>STL car-1</a> · <a href="parts/carriage__car1.stl" download>STL car1</a> · <a href="parts/carriage__car-1.step" download>STEP car-1</a> · <a href="parts/carriage__car1.step" download>STEP car1</a></td>
 </tr>
 <tr>
-<td>Clamp lever</td>
+<td><a href="viewer.html?part=clamp_lever" title="Show this part in the 3D model">Clamp lever</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file clamp_lever</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/clamp_lever.stl" download>STL</a> · <a href="parts/clamp_lever.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Pickup post</td>
+<td><a href="viewer.html?part=pickup_mount" title="Show this part in the 3D model">Pickup post</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file pickup_mount</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/pickup_mount.stl" download>STL</a> · <a href="parts/pickup_mount.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Pivot block</td>
+<td><a href="viewer.html?part=pivot_block" title="Show this part in the 3D model">Pivot block</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file pivot_block</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/pivot_block.stl" download>STL</a> · <a href="parts/pivot_block.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Damper mount</td>
+<td><a href="viewer.html?part=damper_mount" title="Show this part in the 3D model">Damper mount</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file damper_mount</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/damper_mount.stl" download>STL</a> · <a href="parts/damper_mount.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Servo bracket</td>
+<td><a href="viewer.html?part=servo_mount" title="Show this part in the 3D model">Servo bracket</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file servo_mount</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/servo_mount.stl" download>STL</a> · <a href="parts/servo_mount.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Lift cam</td>
+<td><a href="viewer.html?part=lift_cam" title="Show this part in the 3D model">Lift cam</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file lift_cam</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/lift_cam.stl" download>STL</a> · <a href="parts/lift_cam.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Pick wheel body</td>
+<td><a href="viewer.html?part=pick_wheel" title="Show this part in the 3D model">Pick wheel body</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file pick_wheel</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/pick_wheel__wbody-1.stl" download>STL wbody-1</a> · <a href="parts/pick_wheel__wbody1.stl" download>STL wbody1</a> · <a href="parts/pick_wheel__wbody-1.step" download>STEP wbody-1</a> · <a href="parts/pick_wheel__wbody1.step" download>STEP wbody1</a></td>
 </tr>
 <tr>
-<td>Pick arm</td>
+<td><a href="viewer.html?part=pick_arm" title="Show this part in the 3D model">Pick arm</a></td>
 <td>4</td>
 <td>PETG</td>
 <td>Print file pick_arm (two hands)</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/pick_arm__arm-1.stl" download>STL arm-1</a> · <a href="parts/pick_arm__arm1.stl" download>STL arm1</a> · <a href="parts/pick_arm__arm-1.step" download>STEP arm-1</a> · <a href="parts/pick_arm__arm1.step" download>STEP arm1</a></td>
 </tr>
 <tr>
-<td>Arm spacer</td>
+<td><a href="viewer.html?part=arm_spacer" title="Show this part in the 3D model">Arm spacer</a></td>
 <td>6</td>
 <td>PETG</td>
 <td>Print file arm_spacer (three lengths)</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/arm_spacer__spc24.stl" download>STL spc24</a> · <a href="parts/arm_spacer__spc26.stl" download>STL spc26</a> · <a href="parts/arm_spacer__spc50.stl" download>STL spc50</a> · <a href="parts/arm_spacer__spc62.stl" download>STL spc62</a> · <a href="parts/arm_spacer__spc64.stl" download>STL spc64</a> · <a href="parts/arm_spacer__spc24.step" download>STEP spc24</a> · <a href="parts/arm_spacer__spc26.step" download>STEP spc26</a> · <a href="parts/arm_spacer__spc50.step" download>STEP spc50</a> · <a href="parts/arm_spacer__spc62.step" download>STEP spc62</a> · <a href="parts/arm_spacer__spc64.step" download>STEP spc64</a></td>
 </tr>
 <tr>
-<td>Driver tray</td>
+<td><a href="viewer.html?part=driver_tray" title="Show this part in the 3D model">Driver tray</a></td>
 <td>2</td>
 <td>PETG</td>
 <td>Print file driver_tray (one for 2 drivers, one for 6)</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/driver_tray__dtray2.stl" download>STL dtray2</a> · <a href="parts/driver_tray__dtray6.stl" download>STL dtray6</a> · <a href="parts/driver_tray__dtray2.step" download>STEP dtray2</a> · <a href="parts/driver_tray__dtray6.step" download>STEP dtray6</a></td>
 </tr>
 <tr>
-<td>Controller tray</td>
+<td><a href="viewer.html?part=controller_tray" title="Show this part in the 3D model">Controller tray</a></td>
 <td>1</td>
 <td>PETG</td>
 <td>Print file controller_tray</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/controller_tray.stl" download>STL</a> · <a href="parts/controller_tray.step" download>STEP</a></td>
 </tr>
 <tr>
-<td>Supply strap</td>
+<td><a href="viewer.html?part=psu_clamp" title="Show this part in the 3D model">Supply strap</a></td>
 <td>2</td>
 <td>PETG</td>
 <td>Print file psu_clamp</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/psu_clamp.stl" download>STL</a> · <a href="parts/psu_clamp__pclamp0.stl" download>STL pclamp0</a> · <a href="parts/psu_clamp__pclamp180.stl" download>STL pclamp180</a> · <a href="parts/psu_clamp__pclampx.stl" download>STL pclampx</a> · <a href="parts/psu_clamp__pclampy.stl" download>STL pclampy</a> · <a href="parts/psu_clamp__pclampy2.stl" download>STL pclampy2</a> · <a href="parts/psu_clamp.step" download>STEP</a> · <a href="parts/psu_clamp__pclamp0.step" download>STEP pclamp0</a> · <a href="parts/psu_clamp__pclamp180.step" download>STEP pclamp180</a> · <a href="parts/psu_clamp__pclampx.step" download>STEP pclampx</a> · <a href="parts/psu_clamp__pclampy.step" download>STEP pclampy</a> · <a href="parts/psu_clamp__pclampy2.step" download>STEP pclampy2</a></td>
 </tr>
 <tr>
-<td>Jack bracket</td>
+<td><a href="viewer.html?part=jack_bracket" title="Show this part in the 3D model">Jack bracket</a></td>
 <td>1</td>
 <td>PETG</td>
 <td>Print file jack_bracket</td>
 <td>A</td>
 <td>-</td>
 <td>PETG spool</td>
+<td>Filament: <a href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">eBay search</a><br><a href="https://www.aliexpress.com/wholesale?SearchText=PETG+filament+1.75mm+1kg" target="_blank" rel="noopener noreferrer">AliExpress search</a><br>Files: <a href="parts/jack_bracket.stl" download>STL</a> · <a href="parts/jack_bracket.step" download>STEP</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -870,116 +955,144 @@ footer{color:var(--mut);font-size:14px;margin-top:50px;border-top:1px solid var(
 <tr>
 <th scope="col">Fastener</th>
 <th scope="col">Qty</th>
+<th scope="col">Where to buy</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>5/16 in flat washer</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=5%2F16+in+flat+washer" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=5%2F16+in+flat+washer" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=5%2F16+in+flat+washer" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>5/16-18 x 2-1/4 in BHCS</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=5%2F16-18+x+2-1%2F4+in+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=5%2F16-18+x+2-1%2F4+in+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=5%2F16-18+x+2-1%2F4+in+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M2 x 10 SHCS</td>
 <td>8</td>
+<td><a href="https://www.amazon.com/s?k=M2x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M2x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M2x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M2 x 8 SHCS</td>
 <td>52</td>
+<td><a href="https://www.amazon.com/s?k=M2x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M2x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M2x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M2.5 x 6 SHCS</td>
 <td>14</td>
+<td><a href="https://www.amazon.com/s?k=M2.5x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M2.5x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M2.5x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 drop-in T-nut, 8 mm slot (40 series)</td>
 <td>52</td>
+<td><a href="https://www.amazon.com/s?k=M3+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 10 SHCS</td>
 <td>68</td>
+<td><a href="https://www.amazon.com/s?k=M3x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x10+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 12 SHCS</td>
 <td>16</td>
+<td><a href="https://www.amazon.com/s?k=M3x12+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x12+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x12+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 30 SHCS</td>
 <td>16</td>
+<td><a href="https://www.amazon.com/s?k=M3x30+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x30+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x30+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 4 set</td>
 <td>8</td>
+<td><a href="https://www.amazon.com/s?k=M3x4+set" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x4+set" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x4+set" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 6 SHCS</td>
 <td>8</td>
+<td><a href="https://www.amazon.com/s?k=M3x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x6+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 6 flat</td>
 <td>16</td>
+<td><a href="https://www.amazon.com/s?k=M3x6+flat" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x6+flat" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x6+flat" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3 x 8 SHCS</td>
 <td>20</td>
+<td><a href="https://www.amazon.com/s?k=M3x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3x8+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M3.5 x 13 flat</td>
 <td>29</td>
+<td><a href="https://www.amazon.com/s?k=M3.5x13+flat" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M3.5x13+flat" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M3.5x13+flat" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M4 T-nut for 2020 profile, 6 mm slot</td>
 <td>16</td>
+<td><a href="https://www.amazon.com/s?k=M4+T-nut+for+2020+profile%2C+6+mm+slot" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M4+T-nut+for+2020+profile%2C+6+mm+slot" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M4+T-nut+for+2020+profile%2C+6+mm+slot" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M4 x 10 BHCS</td>
 <td>16</td>
+<td><a href="https://www.amazon.com/s?k=M4x10+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M4x10+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M4x10+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M4 x 4 set</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=M4x4+set" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M4x4+set" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M4x4+set" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 drop-in T-nut, 8 mm slot (40 series)</td>
 <td>64</td>
+<td><a href="https://www.amazon.com/s?k=M5+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5+drop-in+T-nut%2C+8+mm+slot+%2840+series%29" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 nyloc nut</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=M5+nyloc+nut" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5+nyloc+nut" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5+nyloc+nut" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 10 flat</td>
 <td>8</td>
+<td><a href="https://www.amazon.com/s?k=M5x10+flat" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x10+flat" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x10+flat" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 12 BHCS</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=M5x12+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x12+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x12+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 14 BHCS</td>
 <td>24</td>
+<td><a href="https://www.amazon.com/s?k=M5x14+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x14+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x14+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 16 SHCS</td>
 <td>12</td>
+<td><a href="https://www.amazon.com/s?k=M5x16+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x16+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x16+socket+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 30 BHCS</td>
 <td>12</td>
+<td><a href="https://www.amazon.com/s?k=M5x30+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x30+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x30+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 35 BHCS</td>
 <td>10</td>
+<td><a href="https://www.amazon.com/s?k=M5x35+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x35+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x35+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 45 BHCS</td>
 <td>4</td>
+<td><a href="https://www.amazon.com/s?k=M5x45+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x45+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x45+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 <tr>
 <td>M5 x 50 BHCS</td>
 <td>2</td>
+<td><a href="https://www.amazon.com/s?k=M5x50+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Amazon search</a><br><a href="https://www.zoro.com/search?q=M5x50+button+head+cap+screw" target="_blank" rel="noopener noreferrer">Zoro search</a><br><a href="https://www.ebay.com/sch/i.html?_nkw=M5x50+button+head+cap+screw" target="_blank" rel="noopener noreferrer">eBay search</a></td>
 </tr>
 </tbody>
 </table></div>
