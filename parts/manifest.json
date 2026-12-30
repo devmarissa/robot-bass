@@ -55,14 +55,24 @@
  ],
  "nut_block": [
   {
-   "file": "nut_block__left-hand",
-   "label": "left-hand",
-   "qty": 2
+   "file": "nut_block__e-string-end-block-with-closed-rod-pocket",
+   "label": "E string, end block with closed rod pocket",
+   "qty": 1
   },
   {
-   "file": "nut_block__right-hand",
-   "label": "right-hand",
-   "qty": 2
+   "file": "nut_block__a-string",
+   "label": "A string",
+   "qty": 1
+  },
+  {
+   "file": "nut_block__d-string",
+   "label": "D string",
+   "qty": 1
+  },
+  {
+   "file": "nut_block__g-string-end-block-with-closed-rod-pocket",
+   "label": "G string, end block with closed rod pocket",
+   "qty": 1
   }
  ],
  "bridge_bar": [
@@ -178,23 +188,6 @@
    "file": "pick_wheel",
    "label": "",
    "qty": 4
-  }
- ],
- "arm_spacer": [
-  {
-   "file": "arm_spacer__23-6-mm-long",
-   "label": "23.6 mm long",
-   "qty": 2
-  },
-  {
-   "file": "arm_spacer__49-8-mm-long",
-   "label": "49.8 mm long",
-   "qty": 2
-  },
-  {
-   "file": "arm_spacer__61-8-mm-long",
-   "label": "61.8 mm long",
-   "qty": 2
   }
  ]
 }
