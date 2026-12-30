@@ -119,6 +119,18 @@
    "qty": 4
   }
  ],
+ "pin_keeper": [
+  {
+   "file": "pin_keeper__left-hand",
+   "label": "left-hand",
+   "qty": 2
+  },
+  {
+   "file": "pin_keeper__right-hand",
+   "label": "right-hand",
+   "qty": 2
+  }
+ ],
  "pickup_mount": [
   {
    "file": "pickup_mount",
